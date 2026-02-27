@@ -682,7 +682,7 @@ export default function Home() {
             y: reducedMotion ? 0 : heroY,
             willChange: "transform, opacity",
           }}
-          className="max-w-[1280px] w-full mx-auto px-6 lg:px-8 py-24 lg:py-32 relative z-10"
+          className="max-w-[1280px] w-full mx-auto px-6 lg:px-8 py-20 lg:py-24 relative z-10"
         >
           <div className="max-w-[960px] mx-auto text-center">
             <motion.div
@@ -846,7 +846,7 @@ export default function Home() {
       {/* ABOUT */}
       <section
         id="about"
-        className="relative py-32 lg:py-40 overflow-hidden"
+        className="relative py-20 lg:py-28 overflow-hidden"
         data-testid="section-about"
       >
         <ParallaxGlow
@@ -1007,7 +1007,7 @@ export default function Home() {
       {/* IGRIX */}
       <section
         id="igrix"
-        className="relative py-32 lg:py-40 overflow-hidden"
+        className="relative py-20 lg:py-28 overflow-hidden"
         data-testid="section-igrix"
         style={{
           background:
@@ -1252,7 +1252,7 @@ export default function Home() {
       {/* PERFORMANCE */}
       <section
         id="performance"
-        className="relative py-32 lg:py-40 overflow-hidden"
+        className="relative py-20 lg:py-28 overflow-hidden"
         data-testid="section-performance"
       >
         <ParallaxGlow
@@ -1434,7 +1434,7 @@ export default function Home() {
       {/* TEAM */}
       <section
         id="team"
-        className="relative py-32 lg:py-40 overflow-hidden"
+        className="relative py-20 lg:py-28 overflow-hidden"
         data-testid="section-team"
         style={{
           background:
@@ -1618,7 +1618,7 @@ export default function Home() {
       {/* CONTACT */}
       <section
         id="contact"
-        className="relative py-32 lg:py-40 overflow-hidden"
+        className="relative py-20 lg:py-28 overflow-hidden"
         data-testid="section-contact"
       >
         <ParallaxGlow
