@@ -821,7 +821,7 @@ export default function Home() {
                 className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
                 data-testid="button-hero-igrix"
               >
-                Explore IGRIX
+                Explore Arthaura
                 <ChevronRight size={16} />
               </a>
               <a
