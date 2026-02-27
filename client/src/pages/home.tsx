@@ -217,59 +217,6 @@ function StaggeredCard({
   );
 }
 
-function AnimatedCounter({
-  target,
-  suffix = "",
-  prefix = "",
-}: {
-  target: string;
-  suffix?: string;
-  prefix?: string;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const [display, setDisplay] = useState("0");
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (!inView) return;
-    const numTarget = parseFloat(target.replace(/[^0-9.]/g, ""));
-    if (isNaN(numTarget)) {
-      setDisplay(target);
-      return;
-    }
-    if (reducedMotion) {
-      const decimals = target.includes(".")
-        ? target.split(".")[1]?.length || 0
-        : 0;
-      setDisplay(numTarget.toFixed(decimals));
-      return;
-    }
-    const duration = 1800;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      const current = eased * numTarget;
-      const decimals = target.includes(".")
-        ? target.split(".")[1]?.length || 0
-        : 0;
-      setDisplay(current.toFixed(decimals));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [inView, target, reducedMotion]);
-
-  return (
-    <span ref={ref}>
-      {prefix}
-      {display}
-      {suffix}
-    </span>
-  );
-}
-
 function ParallaxGlow({
   color,
   size,
@@ -405,21 +352,6 @@ export default function Home() {
       { label: "Performance", href: "#performance" },
       { label: "Team", href: "#team" },
       { label: "Contact", href: "#contact" },
-    ],
-    []
-  );
-
-  const stats = useMemo(
-    () => [
-      { icon: Clock, value: "2.12", suffix: "ms", label: "Mean Latency" },
-      {
-        icon: TrendingUp,
-        value: "8",
-        suffix: "–20×",
-        label: "Faster Performance",
-      },
-      { icon: Activity, value: "100", suffix: "%", label: "Pipeline Uptime" },
-      { icon: Hash, value: "0", suffix: "%", label: "Hash Collision Rate" },
     ],
     []
   );
@@ -574,8 +506,8 @@ export default function Home() {
   );
 
   const heroDelays = reducedMotion
-    ? { eyebrow: 0, h1: 0, sub: 0, ctas: 0, stats: 0 }
-    : { eyebrow: 0.15, h1: 0.35, sub: 0.55, ctas: 0.75, stats: 0.95 };
+    ? { eyebrow: 0, h1: 0, sub: 0, ctas: 0 }
+    : { eyebrow: 0.15, h1: 0.35, sub: 0.55, ctas: 0.75 };
 
   return (
     <div
@@ -693,7 +625,7 @@ export default function Home() {
       <section
         ref={heroRef}
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ paddingTop: "80px" }}
+        style={{ paddingTop: "64px" }}
         data-testid="section-hero"
       >
         <div
@@ -884,7 +816,7 @@ export default function Home() {
                       ease: EASE_REVEAL,
                     }
               }
-              className="flex flex-wrap justify-center gap-4 mb-20"
+              className="flex flex-wrap justify-center gap-4"
             >
               <a
                 href="#igrix"
@@ -903,71 +835,6 @@ export default function Home() {
               </a>
             </motion.div>
           </div>
-
-          {/* Stats Bar */}
-          <motion.div
-            initial={
-              reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : {
-                    duration: TIMING.reveal,
-                    delay: heroDelays.stats,
-                    ease: EASE_REVEAL,
-                  }
-            }
-            className="hero-stats-panel max-w-[960px] mx-auto"
-            data-testid="stats-bar"
-          >
-            <div className="grid grid-cols-2 lg:grid-cols-4">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={reducedMotion ? {} : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={
-                    reducedMotion
-                      ? { duration: 0.01 }
-                      : {
-                          duration: 0.5,
-                          delay: heroDelays.stats + 0.1 + i * 0.08,
-                        }
-                  }
-                  className={`hero-stat-cell flex flex-col items-center gap-2 px-6 py-6 ${i < stats.length - 1 ? "hero-stat-divider" : ""}`}
-                  data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  <stat.icon
-                    size={15}
-                    style={{ color: "rgba(0,245,212,0.6)" }}
-                  />
-                  <div
-                    className="text-2xl lg:text-3xl font-bold tracking-tight"
-                    style={{
-                      background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                      letterSpacing: "-0.02em",
-                    }}
-                  >
-                    <AnimatedCounter
-                      target={stat.value}
-                      suffix={stat.suffix}
-                    />
-                  </div>
-                  <span
-                    className="text-[11px] font-medium tracking-wide uppercase"
-                    style={{ color: "rgba(232,240,238,0.35)" }}
-                  >
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
         </motion.div>
 
         <div
