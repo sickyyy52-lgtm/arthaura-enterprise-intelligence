@@ -21,11 +21,9 @@ import {
   Cpu,
   Network,
   FileCheck,
-  TrendingUp,
   Clock,
   Layers,
   Hash,
-  Inbox,
   Menu,
   X,
 } from "lucide-react";
@@ -128,12 +126,12 @@ function FadeInUp({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: false, margin: "-60px" });
   return (
     <motion.div
       ref={ref}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={inView ? { opacity: 1, y: 0 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
@@ -158,12 +156,12 @@ function FadeIn({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: false, margin: "-40px" });
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : {}}
+      animate={inView ? { opacity: 1 } : { opacity: 0 }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
@@ -188,7 +186,7 @@ function StaggeredCard({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: false, margin: "-40px" });
   const [hasRevealed, setHasRevealed] = useState(false);
 
   useEffect(() => {
@@ -199,13 +197,13 @@ function StaggeredCard({
     <motion.div
       ref={ref}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={inView ? { opacity: 1, y: 0 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
           : {
               duration: TIMING.reveal,
-              delay: index * TIMING.staggerCard,
+              delay: inView ? index * TIMING.staggerCard : 0,
               ease: EASE_REVEAL,
             }
       }
@@ -1706,59 +1704,6 @@ export default function Home() {
             </FadeInUp>
           </div>
 
-          <FadeIn delay={0.4}>
-            <div
-              className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8"
-              data-testid="contact-info"
-            >
-              {[
-                {
-                  icon: Inbox,
-                  label: "General Inquiries",
-                  value: "hello@arthaura.com",
-                },
-                {
-                  icon: Shield,
-                  label: "Security & Compliance",
-                  value: "security@arthaura.com",
-                },
-                {
-                  icon: Globe,
-                  label: "Institutional Sales",
-                  value: "institutions@arthaura.com",
-                },
-              ].map((item, i) => (
-                <a
-                  key={i}
-                  href={`mailto:${item.value}`}
-                  className="flex flex-col items-center gap-2 group contact-link-hover"
-                  data-testid={`contact-${i}`}
-                >
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center mb-1"
-                    style={{
-                      background: "rgba(0,245,212,0.07)",
-                      border: "1px solid rgba(0,245,212,0.12)",
-                    }}
-                  >
-                    <item.icon size={15} style={{ color: "#00F5D4" }} />
-                  </div>
-                  <span
-                    className="text-xs font-medium"
-                    style={{ color: "rgba(232,240,238,0.4)" }}
-                  >
-                    {item.label}
-                  </span>
-                  <span
-                    className="text-sm font-medium transition-colors duration-200 group-hover:text-[#00F5D4]"
-                    style={{ color: "rgba(232,240,238,0.65)" }}
-                  >
-                    {item.value}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </FadeIn>
         </div>
       </section>
 
@@ -1963,17 +1908,17 @@ function GlassCard({
 
 function MetricBar({ value, color }: { value: number; color: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: false });
   const reducedMotion = usePrefersReducedMotion();
   return (
     <motion.div
       ref={ref}
       initial={{ width: "0%" }}
-      animate={inView ? { width: `${value}%` } : {}}
+      animate={inView ? { width: `${value}%` } : { width: "0%" }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
-          : { duration: 1.4, delay: 0.2, ease: EASE_REVEAL }
+          : { duration: 1.4, delay: inView ? 0.2 : 0, ease: EASE_REVEAL }
       }
       className="h-full rounded-full"
       style={{
@@ -1992,20 +1937,20 @@ function PerformanceKPI({
   index: number;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: false, margin: "-40px" });
   const reducedMotion = usePrefersReducedMotion();
 
   return (
     <motion.div
       ref={ref}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-      animate={inView ? { opacity: 1, scale: 1 } : {}}
+      animate={inView ? { opacity: 1, scale: 1 } : reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
           : {
               duration: TIMING.reveal,
-              delay: index * 0.08,
+              delay: inView ? index * 0.08 : 0,
               ease: EASE_REVEAL,
             }
       }
@@ -2039,6 +1984,62 @@ function PerformanceKPI({
   );
 }
 
+function AnimatedCounter({
+  target,
+  suffix = "",
+  prefix = "",
+  active,
+}: {
+  target: string;
+  suffix?: string;
+  prefix?: string;
+  active: boolean;
+}) {
+  const [display, setDisplay] = useState("0");
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (!active) {
+      setDisplay("0");
+      return;
+    }
+    const numTarget = parseFloat(target.replace(/[^0-9.]/g, ""));
+    if (isNaN(numTarget)) {
+      setDisplay(target);
+      return;
+    }
+    if (reducedMotion) {
+      const decimals = target.includes(".")
+        ? target.split(".")[1]?.length || 0
+        : 0;
+      setDisplay(numTarget.toFixed(decimals));
+      return;
+    }
+    const duration = 1800;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = eased * numTarget;
+      const decimals = target.includes(".")
+        ? target.split(".")[1]?.length || 0
+        : 0;
+      setDisplay(current.toFixed(decimals));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [active, target, reducedMotion]);
+
+  return (
+    <span>
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
 function PerfStatCell({
   item,
   index,
@@ -2052,20 +2053,24 @@ function PerfStatCell({
   index: number;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: false, margin: "-40px" });
   const reducedMotion = usePrefersReducedMotion();
+
+  const numMatch = item.value.match(/^(\d+\.?\d*)/);
+  const numericPart = numMatch ? numMatch[1] : item.value;
+  const suffixPart = numMatch ? item.value.slice(numMatch[1].length) : "";
 
   return (
     <motion.div
       ref={ref}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={inView ? { opacity: 1, y: 0 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
           : {
               duration: TIMING.reveal,
-              delay: index * TIMING.staggerCard,
+              delay: inView ? index * TIMING.staggerCard : 0,
               ease: EASE_REVEAL,
             }
       }
@@ -2086,7 +2091,7 @@ function PerfStatCell({
           letterSpacing: "-0.02em",
         }}
       >
-        {item.value}
+        <AnimatedCounter target={numericPart} suffix={suffixPart} active={inView} />
       </div>
       <div
         className="text-xs font-medium"
