@@ -696,39 +696,53 @@ export default function Home() {
         style={{ paddingTop: "80px" }}
         data-testid="section-hero"
       >
-        <ParallaxGlow
-          color="#00F5D4"
-          size={700}
-          x="60%"
-          y="30%"
-          opacity={0.07}
-          speed={0.5}
-        />
-        <ParallaxGlow
-          color="#7B61FF"
-          size={500}
-          x="15%"
-          y="60%"
-          opacity={0.08}
-          speed={0.3}
-        />
-        <ParallaxGlow
-          color="#00D9FF"
-          size={400}
-          x="80%"
-          y="70%"
-          opacity={0.06}
-          speed={0.4}
-        />
-
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: `
-              linear-gradient(rgba(0,245,212,0.025) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,245,212,0.025) 1px, transparent 1px)
+            background: `
+              radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,245,212,0.04) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 70% 30%, rgba(0,217,255,0.03) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 40% at 20% 60%, rgba(123,97,255,0.025) 0%, transparent 50%),
+              linear-gradient(180deg, #05070D 0%, #0B0F1C 40%, #0E1324 70%, #05070D 100%)
             `,
-            backgroundSize: "80px 80px",
+          }}
+        />
+
+        <ParallaxGlow
+          color="#00F5D4"
+          size={800}
+          x="55%"
+          y="25%"
+          opacity={0.05}
+          speed={0.4}
+        />
+        <ParallaxGlow
+          color="#7B61FF"
+          size={600}
+          x="12%"
+          y="55%"
+          opacity={0.06}
+          speed={0.25}
+        />
+        <ParallaxGlow
+          color="#00D9FF"
+          size={500}
+          x="82%"
+          y="65%"
+          opacity={0.04}
+          speed={0.35}
+        />
+
+        <div className="hero-grid-texture absolute inset-0 pointer-events-none" />
+
+        <div
+          className="absolute pointer-events-none hero-headline-glow"
+          style={{
+            width: "clamp(400px, 50vw, 800px)",
+            height: "clamp(200px, 25vw, 400px)",
+            left: "50%",
+            top: "38%",
+            transform: "translate(-50%, -50%)",
           }}
         />
 
@@ -738,136 +752,157 @@ export default function Home() {
             y: reducedMotion ? 0 : heroY,
             willChange: "transform, opacity",
           }}
-          className="max-w-[1280px] mx-auto px-6 lg:px-8 py-24 lg:py-32 relative z-10"
+          className="max-w-[1280px] w-full mx-auto px-6 lg:px-8 py-24 lg:py-32 relative z-10"
         >
-          <motion.div
-            initial={
-              reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : {
-                    duration: 0.6,
-                    delay: heroDelays.eyebrow,
-                    ease: EASE_REVEAL,
-                  }
-            }
-            className="flex items-center gap-3 mb-8"
-          >
+          <div className="max-w-[960px] mx-auto text-center">
             <motion.div
-              className="h-px"
-              initial={{ width: 0 }}
-              animate={{ width: 40 }}
+              initial={
+                reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.01 }
+                  : {
+                      duration: 0.6,
+                      delay: heroDelays.eyebrow,
+                      ease: EASE_REVEAL,
+                    }
+              }
+              className="flex items-center justify-center gap-3 mb-10"
+            >
+              <motion.div
+                className="h-px"
+                initial={{ width: 0 }}
+                animate={{ width: 32 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.01 }
+                    : {
+                        duration: TIMING.revealSlow,
+                        delay: heroDelays.eyebrow,
+                        ease: EASE_REVEAL,
+                      }
+                }
+                style={{ background: "rgba(0,245,212,0.5)" }}
+              />
+              <span
+                className="text-[11px] font-semibold tracking-[0.28em] uppercase"
+                style={{ color: "rgba(0,245,212,0.75)" }}
+                data-testid="text-hero-eyebrow"
+              >
+                Foundational AI · Institutional Intelligence
+              </span>
+              <motion.div
+                className="h-px"
+                initial={{ width: 0 }}
+                animate={{ width: 32 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.01 }
+                    : {
+                        duration: TIMING.revealSlow,
+                        delay: heroDelays.eyebrow,
+                        ease: EASE_REVEAL,
+                      }
+                }
+                style={{ background: "rgba(0,245,212,0.5)" }}
+              />
+            </motion.div>
+
+            <motion.h1
+              initial={
+                reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
+              }
+              animate={{ opacity: 1, y: 0 }}
               transition={
                 reducedMotion
                   ? { duration: 0.01 }
                   : {
                       duration: TIMING.revealSlow,
-                      delay: heroDelays.eyebrow,
+                      delay: heroDelays.h1,
                       ease: EASE_REVEAL,
                     }
               }
-              style={{ background: "#00F5D4" }}
-            />
-            <span
-              className="text-xs font-semibold tracking-[0.22em] uppercase"
-              style={{ color: "#00F5D4" }}
-              data-testid="text-hero-eyebrow"
+              className="font-bold leading-[1.05] tracking-tight mb-8"
+              style={{
+                fontSize: "clamp(48px, 6.5vw, 72px)",
+                background:
+                  "linear-gradient(135deg, #E8F0EE 0%, #E8F0EE 40%, #00F5D4 70%, #00D9FF 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                letterSpacing: "-0.03em",
+                willChange: "transform, opacity",
+              }}
+              data-testid="text-hero-headline"
             >
-              Foundational AI · Institutional Intelligence
-            </span>
-          </motion.div>
+              Intelligence built
+              <br />
+              from first principles.
+            </motion.h1>
 
-          <motion.h1
-            initial={
-              reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : {
-                    duration: TIMING.revealSlow,
-                    delay: heroDelays.h1,
-                    ease: EASE_REVEAL,
-                  }
-            }
-            className="font-bold leading-[1.05] tracking-tight mb-8 max-w-4xl"
-            style={{
-              fontSize: "clamp(48px, 7vw, 80px)",
-              background:
-                "linear-gradient(135deg, #E8F0EE 0%, #E8F0EE 40%, #00F5D4 70%, #00D9FF 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              letterSpacing: "-0.03em",
-              willChange: "transform, opacity",
-            }}
-            data-testid="text-hero-headline"
-          >
-            Intelligence built
-            <br />
-            from first principles.
-          </motion.h1>
-
-          <motion.p
-            initial={
-              reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : {
-                    duration: TIMING.reveal,
-                    delay: heroDelays.sub,
-                    ease: "easeOut",
-                  }
-            }
-            className="text-lg lg:text-xl max-w-2xl mb-12 leading-relaxed"
-            style={{ color: "rgba(232,240,238,0.55)", lineHeight: "1.7" }}
-            data-testid="text-hero-subheading"
-          >
-            Arthaura builds auditable, fault-tolerant AI infrastructure for
-            financial institutions. Sovereign. Deterministic. Designed for the
-            latency demands and regulatory requirements of live capital
-            markets.
-          </motion.p>
-
-          <motion.div
-            initial={
-              reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0.01 }
-                : {
-                    duration: 0.6,
-                    delay: heroDelays.ctas,
-                    ease: EASE_REVEAL,
-                  }
-            }
-            className="flex flex-wrap gap-4 mb-20"
-          >
-            <CTAGlow
-              href="#igrix"
-              primary
-              testId="button-hero-igrix"
+            <motion.p
+              initial={
+                reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.01 }
+                  : {
+                      duration: TIMING.reveal,
+                      delay: heroDelays.sub,
+                      ease: "easeOut",
+                    }
+              }
+              className="text-lg lg:text-xl mx-auto mb-14 leading-relaxed"
+              style={{
+                color: "rgba(232,240,238,0.55)",
+                lineHeight: "1.75",
+                maxWidth: "720px",
+              }}
+              data-testid="text-hero-subheading"
             >
-              Explore IGRIX
-              <ChevronRight size={16} />
-            </CTAGlow>
-            <CTAGlow
-              href="#contact"
-              primary={false}
-              testId="button-hero-contact"
+              Arthaura builds auditable, fault-tolerant AI infrastructure for
+              financial institutions. Sovereign. Deterministic. Designed for the
+              latency demands and regulatory requirements of live capital
+              markets.
+            </motion.p>
+
+            <motion.div
+              initial={
+                reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.01 }
+                  : {
+                      duration: 0.6,
+                      delay: heroDelays.ctas,
+                      ease: EASE_REVEAL,
+                    }
+              }
+              className="flex flex-wrap justify-center gap-4 mb-20"
             >
-              Get In Touch
-            </CTAGlow>
-          </motion.div>
+              <a
+                href="#igrix"
+                className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
+                data-testid="button-hero-igrix"
+              >
+                Explore IGRIX
+                <ChevronRight size={16} />
+              </a>
+              <a
+                href="#contact"
+                className="hero-cta-ghost inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
+                data-testid="button-hero-contact"
+              >
+                Get In Touch
+              </a>
+            </motion.div>
+          </div>
 
           {/* Stats Bar */}
           <motion.div
@@ -884,62 +919,59 @@ export default function Home() {
                     ease: EASE_REVEAL,
                   }
             }
-            className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-xl overflow-hidden"
-            style={{
-              background: "rgba(0,245,212,0.08)",
-              border: "1px solid rgba(0,245,212,0.12)",
-            }}
+            className="hero-stats-panel max-w-[960px] mx-auto"
             data-testid="stats-bar"
           >
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={reducedMotion ? {} : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={
-                  reducedMotion
-                    ? { duration: 0.01 }
-                    : {
-                        duration: 0.5,
-                        delay: heroDelays.stats + 0.1 + i * 0.08,
-                      }
-                }
-                className="flex flex-col items-start gap-1.5 px-6 py-5"
-                style={{ background: "rgba(11,15,28,0.9)" }}
-                data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                <stat.icon
-                  size={16}
-                  style={{ color: "#00F5D4", opacity: 0.8 }}
-                />
-                <div
-                  className="text-2xl lg:text-3xl font-bold tracking-tight"
-                  style={{
-                    background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    letterSpacing: "-0.02em",
-                  }}
+            <div className="grid grid-cols-2 lg:grid-cols-4">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={reducedMotion ? {} : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={
+                    reducedMotion
+                      ? { duration: 0.01 }
+                      : {
+                          duration: 0.5,
+                          delay: heroDelays.stats + 0.1 + i * 0.08,
+                        }
+                  }
+                  className={`hero-stat-cell flex flex-col items-center gap-2 px-6 py-6 ${i < stats.length - 1 ? "hero-stat-divider" : ""}`}
+                  data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
-                  <AnimatedCounter
-                    target={stat.value}
-                    suffix={stat.suffix}
+                  <stat.icon
+                    size={15}
+                    style={{ color: "rgba(0,245,212,0.6)" }}
                   />
-                </div>
-                <span
-                  className="text-xs font-medium"
-                  style={{ color: "rgba(232,240,238,0.4)" }}
-                >
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
+                  <div
+                    className="text-2xl lg:text-3xl font-bold tracking-tight"
+                    style={{
+                      background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                      letterSpacing: "-0.02em",
+                    }}
+                  >
+                    <AnimatedCounter
+                      target={stat.value}
+                      suffix={stat.suffix}
+                    />
+                  </div>
+                  <span
+                    className="text-[11px] font-medium tracking-wide uppercase"
+                    style={{ color: "rgba(232,240,238,0.35)" }}
+                  >
+                    {stat.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </motion.div>
 
         <div
-          className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none"
           style={{
             background: "linear-gradient(to bottom, transparent, #05070D)",
           }}
@@ -1865,54 +1897,151 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer
-        className="py-12 relative"
-        style={{ borderTop: "1px solid rgba(232,240,238,0.06)" }}
+        className="relative pt-20 pb-12 overflow-hidden"
+        style={{
+          background: "linear-gradient(180deg, #05070D 0%, #030508 100%)",
+        }}
         data-testid="footer"
       >
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div
-              className="w-6 h-6 rounded-sm flex items-center justify-center"
-              style={{
-                background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
-              }}
-            >
-              <span
-                className="text-[9px] font-black"
-                style={{ color: "#05070D" }}
-              >
-                A
-              </span>
-            </div>
-            <span
-              className="text-sm font-semibold"
-              style={{
-                color: "rgba(232,240,238,0.5)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              ARTHAURA
-            </span>
-          </div>
+        <div
+          className="absolute top-0 left-0 right-0 h-px"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, rgba(0,245,212,0.15) 30%, rgba(0,217,255,0.12) 70%, transparent 100%)",
+          }}
+        />
 
-          <div className="flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-xs transition-colors duration-200 hover:text-[rgba(232,240,238,0.65)]"
-                style={{ color: "rgba(232,240,238,0.35)" }}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
+          style={{
+            width: "400px",
+            height: "200px",
+            background: "radial-gradient(ellipse at center, rgba(0,245,212,0.03) 0%, transparent 70%)",
+          }}
+        />
+
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mb-16">
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-3 relative">
+                <div
+                  className="absolute -left-3 -top-3 w-16 h-16 pointer-events-none"
+                  style={{
+                    background: "radial-gradient(circle, rgba(0,245,212,0.06) 0%, transparent 70%)",
+                  }}
+                />
+                <div
+                  className="w-7 h-7 rounded-sm flex items-center justify-center relative"
+                  style={{
+                    background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
+                  }}
+                >
+                  <span
+                    className="text-[10px] font-black"
+                    style={{ color: "#05070D" }}
+                  >
+                    A
+                  </span>
+                </div>
+                <span
+                  className="text-sm font-semibold tracking-wide"
+                  style={{ color: "rgba(232,240,238,0.6)" }}
+                >
+                  ARTHAURA
+                </span>
+              </div>
+              <p
+                className="text-sm leading-relaxed max-w-xs"
+                style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                {link.label}
-              </a>
-            ))}
+                Sovereign AI infrastructure for institutional finance.
+                Auditable. Deterministic. Built for markets that never sleep.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <span
+                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
+                style={{ color: "rgba(232,240,238,0.25)" }}
+              >
+                Navigation
+              </span>
+              <div className="flex flex-col gap-3">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="footer-nav-link text-sm"
+                    style={{ color: "rgba(232,240,238,0.4)" }}
+                    data-testid={`footer-link-${link.label.toLowerCase()}`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <span
+                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
+                style={{ color: "rgba(232,240,238,0.25)" }}
+              >
+                Contact
+              </span>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="mailto:info@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-info"
+                >
+                  info@arthaura.com
+                </a>
+                <a
+                  href="mailto:institutions@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-institutions"
+                >
+                  institutions@arthaura.com
+                </a>
+                <a
+                  href="mailto:careers@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-careers"
+                >
+                  careers@arthaura.com
+                </a>
+              </div>
+            </div>
           </div>
 
           <div
-            className="text-xs"
-            style={{ color: "rgba(232,240,238,0.25)" }}
+            className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+            style={{
+              borderTop: "1px solid rgba(232,240,238,0.04)",
+            }}
           >
-            © 2026 Arthaura. All rights reserved.
+            <div
+              className="text-[11px]"
+              style={{ color: "rgba(232,240,238,0.18)" }}
+            >
+              © 2026 Arthaura Technologies Pvt. Ltd. All rights reserved.
+            </div>
+            <div className="flex items-center gap-6">
+              <span
+                className="text-[11px]"
+                style={{ color: "rgba(232,240,238,0.15)" }}
+              >
+                Privacy Policy
+              </span>
+              <span
+                className="text-[11px]"
+                style={{ color: "rgba(232,240,238,0.15)" }}
+              >
+                Terms of Service
+              </span>
+            </div>
           </div>
         </div>
       </footer>
