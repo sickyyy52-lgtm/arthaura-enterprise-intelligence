@@ -11,18 +11,13 @@ import {
   Shield,
   Zap,
   Globe,
-  Lock,
-  BarChart3,
-  Server,
   CheckCircle2,
   ArrowRight,
   ChevronRight,
   Activity,
   Cpu,
-  Network,
   FileCheck,
   Clock,
-  Layers,
   Hash,
   Menu,
   X,
@@ -303,28 +298,6 @@ function HoverIconWrap({
   );
 }
 
-function CTAGlow({
-  href,
-  children,
-  primary = true,
-  testId,
-}: {
-  href: string;
-  children: React.ReactNode;
-  primary?: boolean;
-  testId: string;
-}) {
-  return (
-    <a
-      href={href}
-      className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-md font-semibold text-sm ${primary ? "cta-primary" : "cta-secondary"}`}
-      data-testid={testId}
-    >
-      {children}
-    </a>
-  );
-}
-
 export default function Home() {
   const scrolled = useScrolled();
   const reducedMotion = usePrefersReducedMotion();
@@ -346,7 +319,7 @@ export default function Home() {
   const navLinks = useMemo(
     () => [
       { label: "About", href: "#about" },
-      { label: "IGRIX", href: "#igrix" },
+      { label: "IGRIX", href: "/igrix" },
       { label: "Performance", href: "#performance" },
       { label: "Team", href: "#team" },
       { label: "Contact", href: "#contact" },
@@ -376,48 +349,6 @@ export default function Home() {
         description:
           "Automatic recovery with sub-millisecond failover. Arthaura systems are designed for the conditions where most infrastructure fails — and demonstrates 100% pipeline uptime under live market stress.",
         accent: "#00D9FF",
-      },
-    ],
-    []
-  );
-
-  const igrixFeatures = useMemo(
-    () => [
-      {
-        icon: BarChart3,
-        title: "Live Market Intelligence",
-        description:
-          "Real-time inference on tick data with deterministic latency bounds across all market conditions.",
-      },
-      {
-        icon: Lock,
-        title: "Cryptographic Audit Trails",
-        description:
-          "Every decision is cryptographically signed, timestamped, and tamper-evident for full regulatory accountability.",
-      },
-      {
-        icon: Network,
-        title: "Multi-Market Architecture",
-        description:
-          "Designed for Indian capital markets and architected for global deployment across diverse regulatory frameworks.",
-      },
-      {
-        icon: Zap,
-        title: "Ultra-Low Latency",
-        description:
-          "2.12ms mean inference latency with deterministic performance guarantees under peak load conditions.",
-      },
-      {
-        icon: Server,
-        title: "Sovereign Infrastructure",
-        description:
-          "Air-gapped deployment options with full data residency controls — your models, your servers, your jurisdiction.",
-      },
-      {
-        icon: Layers,
-        title: "Fault-Tolerant Pipelines",
-        description:
-          "Triple-redundant processing with automatic failover and zero-downtime upgrades across all critical paths.",
       },
     ],
     []
@@ -817,7 +748,7 @@ export default function Home() {
               className="flex flex-wrap justify-center gap-4"
             >
               <a
-                href="#igrix"
+                href="/igrix"
                 className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
                 data-testid="button-hero-igrix"
               >
@@ -935,7 +866,7 @@ export default function Home() {
                 </p>
                 <div className="flex items-center gap-3 mt-2">
                   <a
-                    href="#igrix"
+                    href="/igrix"
                     className="inline-flex items-center gap-2 text-sm font-semibold about-igrix-link"
                     data-testid="link-about-igrix"
                   >
@@ -1001,251 +932,6 @@ export default function Home() {
               </StaggeredCard>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* IGRIX */}
-      <section
-        id="igrix"
-        className="relative py-20 lg:py-28 overflow-hidden"
-        data-testid="section-igrix"
-        style={{
-          background:
-            "linear-gradient(180deg, #05070D 0%, #0B0F1C 50%, #0E1324 100%)",
-        }}
-      >
-        <ParallaxGlow
-          color="#00D9FF"
-          size={700}
-          x="50%"
-          y="40%"
-          opacity={0.05}
-          speed={0.25}
-        />
-        <ParallaxGlow
-          color="#7B61FF"
-          size={600}
-          x="90%"
-          y="20%"
-          opacity={0.06}
-          speed={0.4}
-        />
-
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(ellipse at 50% 50%, rgba(0,217,255,0.03) 0%, transparent 70%)`,
-          }}
-        />
-
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <FadeInUp>
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div
-                  className="h-px w-10"
-                  style={{ background: "#7B61FF" }}
-                />
-                <span
-                  className="text-xs font-semibold tracking-[0.22em] uppercase"
-                  style={{ color: "#7B61FF" }}
-                >
-                  Flagship Platform
-                </span>
-                <div
-                  className="h-px w-10"
-                  style={{ background: "#7B61FF" }}
-                />
-              </div>
-            </FadeInUp>
-
-            <FadeInUp delay={0.1}>
-              <h2
-                className="font-bold tracking-tight mb-6 mx-auto"
-                style={{
-                  fontSize: "clamp(36px, 5vw, 62px)",
-                  letterSpacing: "-0.035em",
-                  maxWidth: "800px",
-                }}
-                data-testid="text-igrix-headline"
-              >
-                <span
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #E8F0EE 30%, #00D9FF)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  IGRIX —
-                </span>{" "}
-                <span style={{ color: "#E8F0EE" }}>
-                  Institutional
-                  <br />
-                  Intelligence Platform
-                </span>
-              </h2>
-            </FadeInUp>
-
-            <FadeInUp delay={0.2}>
-              <p
-                className="text-lg max-w-xl mx-auto"
-                style={{
-                  color: "rgba(232,240,238,0.5)",
-                  lineHeight: "1.7",
-                }}
-                data-testid="text-igrix-subheading"
-              >
-                Built for India's capital markets. Ready for the world.
-              </p>
-            </FadeInUp>
-          </div>
-
-          <div
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
-            data-testid="igrix-features-grid"
-          >
-            {igrixFeatures.map((feature, i) => (
-              <StaggeredCard key={i} index={i}>
-                <GlassCard
-                  accentColor="#00F5D4"
-                  testId={`igrix-feature-${i}`}
-                  variant="feature"
-                >
-                  <HoverIconWrap>
-                    <div
-                      className="w-9 h-9 rounded-md flex items-center justify-center"
-                      style={{
-                        background: "rgba(0,245,212,0.08)",
-                        border: "1px solid rgba(0,245,212,0.15)",
-                      }}
-                    >
-                      <feature.icon
-                        size={16}
-                        style={{ color: "#00F5D4" }}
-                      />
-                    </div>
-                  </HoverIconWrap>
-                  <div>
-                    <h3
-                      className="font-semibold text-sm mb-2"
-                      style={{ color: "#E8F0EE" }}
-                    >
-                      {feature.title}
-                    </h3>
-                    <p
-                      className="text-sm leading-relaxed"
-                      style={{
-                        color: "rgba(232,240,238,0.44)",
-                        lineHeight: "1.65",
-                      }}
-                    >
-                      {feature.description}
-                    </p>
-                  </div>
-                </GlassCard>
-              </StaggeredCard>
-            ))}
-          </div>
-
-          <FadeInUp delay={0.3}>
-            <div
-              className="mt-16 rounded-2xl p-10 lg:p-14 relative overflow-hidden"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(14,19,36,0.98), rgba(11,15,28,0.98))",
-                border: "1px solid rgba(0,245,212,0.1)",
-              }}
-            >
-              <div
-                className="absolute top-0 left-0 right-0 h-px"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent, rgba(0,245,212,0.4), rgba(0,217,255,0.4), transparent)",
-                }}
-              />
-              <ParallaxGlow
-                color="#00F5D4"
-                size={400}
-                x="80%"
-                y="50%"
-                opacity={0.06}
-                speed={0.15}
-              />
-
-              <div className="lg:grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                  <span
-                    className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block"
-                    style={{ color: "#00F5D4" }}
-                  >
-                    Sovereign Deployment
-                  </span>
-                  <h3
-                    className="font-bold mb-4 leading-tight"
-                    style={{
-                      fontSize: "clamp(24px, 3vw, 36px)",
-                      color: "#E8F0EE",
-                      letterSpacing: "-0.025em",
-                    }}
-                  >
-                    Your infrastructure.
-                    <br />
-                    Your jurisdiction.
-                  </h3>
-                  <p
-                    className="text-sm lg:text-base leading-relaxed mb-8"
-                    style={{
-                      color: "rgba(232,240,238,0.5)",
-                      lineHeight: "1.75",
-                    }}
-                  >
-                    IGRIX supports fully air-gapped, sovereign deployments
-                    with zero cloud dependencies. Full data residency
-                    controls, on-premises model weights, and
-                    cryptographically attested inference chains — designed
-                    for institutions that cannot compromise on data
-                    sovereignty.
-                  </p>
-                  <CTAGlow
-                    href="#contact"
-                    primary
-                    testId="button-igrix-contact"
-                  >
-                    Request a Technical Brief
-                    <ArrowRight size={14} />
-                  </CTAGlow>
-                </div>
-
-                <div className="mt-10 lg:mt-0 grid grid-cols-2 gap-4">
-                  {[
-                    { label: "Air-Gapped Deployment", check: true },
-                    { label: "On-Premises Weights", check: true },
-                    { label: "Cryptographic Attestation", check: true },
-                    { label: "SEBI Compliant Audit Trail", check: true },
-                    { label: "ADGM Framework Ready", check: true },
-                    { label: "Zero Cloud Dependency", check: true },
-                  ].map((item, i) => (
-                    <FadeInUp key={i} delay={0.05 * i} y={12}>
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle2
-                          size={14}
-                          style={{ color: "#00F5D4", flexShrink: 0 }}
-                        />
-                        <span
-                          className="text-sm"
-                          style={{ color: "rgba(232,240,238,0.6)" }}
-                        >
-                          {item.label}
-                        </span>
-                      </div>
-                    </FadeInUp>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeInUp>
         </div>
       </section>
 

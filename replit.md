@@ -17,14 +17,14 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 
 - **Framework**: React 18 with TypeScript, bundled via Vite
-- **Routing**: Wouter — only two routes: `/` (Home) and a 404 fallback
+- **Routing**: Wouter — routes: `/` (Home), `/igrix` (IGRIX subpage), and a 404 fallback
 - **State/Data Fetching**: TanStack React Query v5
 - **UI Components**: shadcn/ui component library built on Radix UI primitives
 - **Styling**: Tailwind CSS with CSS custom properties for theming; forced dark mode via `class="dark"` on html element; custom Arthaura color palette in tailwind.config.ts
 - **Animations**: Framer Motion — scroll-driven animations, parallax effects, staggered reveals, spring physics, and `prefers-reduced-motion` support
 - **Motion System**: Unified timing constants (micro: 150ms, standard: 300ms, reveal: 600-800ms). All framer-motion animations use GPU-accelerated properties (transform/opacity). Non-GPU hover effects (boxShadow, background, border) are handled via CSS transitions in index.css.
 
-The main page (`client/src/pages/home.tsx`) is a large, self-contained landing page with:
+The main page (`client/src/pages/home.tsx`) is the landing page. The IGRIX section lives on a dedicated subpage (`client/src/pages/igrix.tsx`) at `/igrix`, with its own nav, hero, feature cards, sovereign deployment section, and footer. Key animation/interaction features:
 - **Scroll Progress Bar**: Thin cyan line at top using spring-based scaleX
 - **Parallax Glow Orbs**: Background radial glows that move slower than foreground content
 - **Section Reveal Animations**: FadeInUp with 20-24px translate, 0.7s cubic-bezier easing
