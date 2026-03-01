@@ -410,13 +410,13 @@ export default function Home() {
       },
       {
         name: "Vimarsh Mane",
-        role: "Founder",
+        role: "Co-Founder",
         photo: vimarshPhoto,
         accent: "#7B61FF",
       },
       {
         name: "Sujal Kapale",
-        role: "Founder",
+        role: "Co-Founder",
         photo: sujalPhoto,
         accent: "#00D9FF",
       },
