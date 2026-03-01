@@ -6,8 +6,9 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { SiLinkedin } from "react-icons/si";
+import { SiLinkedin, SiWhatsapp } from "react-icons/si";
 import {
+  Mail,
   Zap,
   Lock,
   BarChart3,
@@ -910,22 +911,54 @@ export default function IgrixPage() {
                 Sovereign AI infrastructure for institutional finance.
                 Auditable. Deterministic. Built for markets that never sleep.
               </p>
-              <a
-                href="https://www.linkedin.com/company/arthaura-inc/posts/?feedView=all"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md"
-                style={{
-                  width: 32,
-                  height: 32,
-                  color: "rgba(232,240,238,0.4)",
-                  border: "1px solid rgba(232,240,238,0.08)",
-                  background: "rgba(232,240,238,0.03)",
-                }}
-                data-testid="footer-linkedin-logo"
-              >
-                <SiLinkedin size={14} />
-              </a>
+              <div className="flex items-center gap-3 mt-1">
+                <a
+                  href="https://www.linkedin.com/company/arthaura-inc/posts/?feedView=all"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-md"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    color: "rgba(232,240,238,0.4)",
+                    border: "1px solid rgba(232,240,238,0.08)",
+                    background: "rgba(232,240,238,0.03)",
+                  }}
+                  data-testid="footer-linkedin-logo"
+                >
+                  <SiLinkedin size={14} />
+                </a>
+                <a
+                  href="https://wa.me/918446401304"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-md"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    color: "rgba(232,240,238,0.4)",
+                    border: "1px solid rgba(232,240,238,0.08)",
+                    background: "rgba(232,240,238,0.03)",
+                  }}
+                  data-testid="footer-whatsapp-logo"
+                >
+                  <SiWhatsapp size={14} />
+                </a>
+                <a
+                  href="mailto:shelar.aditya@arthaura.com"
+                  className="inline-flex items-center justify-center rounded-md"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    color: "rgba(232,240,238,0.4)",
+                    border: "1px solid rgba(232,240,238,0.08)",
+                    background: "rgba(232,240,238,0.03)",
+                  }}
+                  data-testid="footer-email-logo"
+                >
+                  <Mail size={14} />
+                </a>
+              </div>
             </div>
 
             <div className="flex flex-col gap-5">
