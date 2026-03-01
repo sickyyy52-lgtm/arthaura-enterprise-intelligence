@@ -1137,28 +1137,20 @@ export default function Home() {
               </span>
               <div className="flex flex-col gap-3">
                 <a
-                  href="mailto:info@arthaura.com"
+                  href="mailto:shelar.aditya@arthaura.com"
                   className="footer-nav-link text-sm"
                   style={{ color: "rgba(232,240,238,0.4)" }}
-                  data-testid="footer-contact-info"
+                  data-testid="footer-contact-email"
                 >
-                  info@arthaura.com
+                  shelar.aditya@arthaura.com
                 </a>
                 <a
-                  href="mailto:institutions@arthaura.com"
+                  href="tel:+918446401304"
                   className="footer-nav-link text-sm"
                   style={{ color: "rgba(232,240,238,0.4)" }}
-                  data-testid="footer-contact-institutions"
+                  data-testid="footer-contact-phone"
                 >
-                  institutions@arthaura.com
-                </a>
-                <a
-                  href="mailto:careers@arthaura.com"
-                  className="footer-nav-link text-sm"
-                  style={{ color: "rgba(232,240,238,0.4)" }}
-                  data-testid="footer-contact-careers"
-                >
-                  careers@arthaura.com
+                  +91 8446401304
                 </a>
               </div>
             </div>
