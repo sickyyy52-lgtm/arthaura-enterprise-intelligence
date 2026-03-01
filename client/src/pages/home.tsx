@@ -334,18 +334,21 @@ export default function Home() {
         role: "Founder",
         photo: adityaPhoto,
         accent: "#00F5D4",
+        linkedin: "https://www.linkedin.com/in/aditya-shelar-842b45227/",
       },
       {
         name: "Vimarsh Mane",
         role: "Co-Founder",
         photo: vimarshPhoto,
         accent: "#7B61FF",
+        linkedin: "https://www.linkedin.com/in/vimarsh-m-251999251/",
       },
       {
         name: "Sujal Kapale",
         role: "Co-Founder",
         photo: sujalPhoto,
         accent: "#00D9FF",
+        linkedin: "https://www.linkedin.com/in/sujalkapale/",
       },
     ],
     []
@@ -985,11 +988,27 @@ export default function Home() {
                       {founder.name}
                     </h3>
                     <p
-                      className="text-xs font-semibold tracking-widest uppercase"
+                      className="text-xs font-semibold tracking-widest uppercase mb-3"
                       style={{ color: founder.accent, opacity: 0.85 }}
                     >
                       {founder.role}
                     </p>
+                    <a
+                      href={founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center rounded-md"
+                      style={{
+                        width: 32,
+                        height: 32,
+                        color: "rgba(232,240,238,0.4)",
+                        border: `1px solid ${founder.accent}30`,
+                        background: `${founder.accent}08`,
+                      }}
+                      data-testid={`team-linkedin-${i}`}
+                    >
+                      <SiLinkedin size={14} />
+                    </a>
                   </div>
                 </div>
               </StaggeredCard>
