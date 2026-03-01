@@ -1070,7 +1070,7 @@ export default function Home() {
         />
 
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-16">
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3 relative">
                 <div
@@ -1175,33 +1175,6 @@ export default function Home() {
                     {link.label}
                   </a>
                 ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-5">
-              <span
-                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
-                style={{ color: "rgba(232,240,238,0.25)" }}
-              >
-                Contact
-              </span>
-              <div className="flex flex-col gap-3">
-                <a
-                  href="mailto:shelar.aditya@arthaura.com"
-                  className="footer-nav-link text-sm"
-                  style={{ color: "rgba(232,240,238,0.4)" }}
-                  data-testid="footer-contact-email"
-                >
-                  shelar.aditya@arthaura.com
-                </a>
-                <a
-                  href="tel:+918446401304"
-                  className="footer-nav-link text-sm"
-                  style={{ color: "rgba(232,240,238,0.4)" }}
-                  data-testid="footer-contact-phone"
-                >
-                  +91 8446401304
-                </a>
               </div>
             </div>
           </div>
