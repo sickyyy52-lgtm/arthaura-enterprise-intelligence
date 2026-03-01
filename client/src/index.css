@@ -435,6 +435,23 @@ html {
   border-color: color-mix(in srgb, var(--card-accent, #00F5D4) 12%, transparent) !important;
 }
 
+.founder-card {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.founder-card:hover {
+  border-color: color-mix(in srgb, var(--founder-accent, #00F5D4) 20%, transparent) !important;
+  box-shadow: 0 8px 40px color-mix(in srgb, var(--founder-accent, #00F5D4) 8%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--founder-accent, #00F5D4) 10%, transparent);
+}
+.founder-photo {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+  filter: grayscale(30%) brightness(0.9);
+}
+.founder-card:hover .founder-photo {
+  transform: scale(1.04);
+  filter: grayscale(0%) brightness(1);
+}
+
 .contact-link-hover {
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
@@ -572,6 +589,8 @@ html {
   .cta-careers,
   .about-igrix-link,
   .glass-card-hover,
+  .founder-card,
+  .founder-photo,
   .contact-link-hover,
   .mobile-menu-panel,
   .hero-cta-primary,
@@ -582,6 +601,8 @@ html {
     transition: none !important;
   }
   .contact-link-hover:hover,
+  .founder-card:hover,
+  .founder-card:hover .founder-photo,
   .about-igrix-link:hover,
   .hero-cta-primary:hover,
   .hero-cta-ghost:hover,

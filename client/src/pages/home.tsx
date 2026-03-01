@@ -22,6 +22,9 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
+import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
+import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";
 
 const TIMING = {
   micro: 0.15,
@@ -397,39 +400,25 @@ export default function Home() {
     []
   );
 
-  const teamMembers = useMemo(
+  const founders = useMemo(
     () => [
       {
-        name: "Institutional Research Division",
-        role: "Core Infrastructure",
-        description:
-          "Deep systems engineers and quantitative researchers specializing in fault-tolerant distributed architectures for capital markets.",
-        initials: "IRD",
-        color: "#00F5D4",
+        name: "Aditya Shelar",
+        role: "Founder & Research Head",
+        photo: adityaPhoto,
+        accent: "#00F5D4",
       },
       {
-        name: "Compliance Architecture",
-        role: "Regulatory Engineering",
-        description:
-          "Specialists in SEBI, ADGM, and MAS regulatory frameworks building cryptographic compliance systems from first principles.",
-        initials: "CA",
-        color: "#7B61FF",
+        name: "Vimarsh Mane",
+        role: "Business Management & Product Development",
+        photo: vimarshPhoto,
+        accent: "#7B61FF",
       },
       {
-        name: "Intelligence Systems",
-        role: "AI & ML Engineering",
-        description:
-          "Original architecture team designing inference engines purpose-built for financial market dynamics and live order flow.",
-        initials: "IS",
-        color: "#00D9FF",
-      },
-      {
-        name: "Reliability Operations",
-        role: "SRE & Infrastructure",
-        description:
-          "The team responsible for Arthaura's 100% pipeline uptime record — building, testing, and hardening sovereign infrastructure.",
-        initials: "RO",
-        color: "#9D4EDD",
+        name: "Sujal Kapale",
+        role: "Lead Designer & Agentic Framework",
+        photo: sujalPhoto,
+        accent: "#00D9FF",
       },
     ],
     []
@@ -1137,9 +1126,17 @@ export default function Home() {
           opacity={0.05}
           speed={0.25}
         />
+        <ParallaxGlow
+          color="#00F5D4"
+          size={400}
+          x="15%"
+          y="30%"
+          opacity={0.04}
+          speed={0.35}
+        />
 
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-20">
             <FadeInUp>
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div
@@ -1150,7 +1147,7 @@ export default function Home() {
                   className="text-xs font-semibold tracking-[0.22em] uppercase"
                   style={{ color: "#7B61FF" }}
                 >
-                  The Team
+                  Founders
                 </span>
                 <div
                   className="h-px w-10"
@@ -1169,7 +1166,7 @@ export default function Home() {
                 }}
                 data-testid="text-team-headline"
               >
-                Built by practitioners,
+                The minds behind
                 <br />
                 <span
                   style={{
@@ -1180,7 +1177,7 @@ export default function Home() {
                     backgroundClip: "text",
                   }}
                 >
-                  not theorists.
+                  Arthaura.
                 </span>
               </h2>
             </FadeInUp>
@@ -1193,63 +1190,63 @@ export default function Home() {
                   lineHeight: "1.75",
                 }}
               >
-                Every discipline at Arthaura — from infrastructure
-                engineering to regulatory compliance — is led by specialists
-                with direct experience in financial systems at scale.
+                Three founders united by a single conviction — that sovereign AI infrastructure
+                will define the future of institutional finance.
               </p>
             </FadeInUp>
           </div>
 
           <div
-            className="grid md:grid-cols-2 gap-6"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
             data-testid="team-grid"
           >
-            {teamMembers.map((member, i) => (
+            {founders.map((founder, i) => (
               <StaggeredCard key={i} index={i}>
-                <GlassCard
-                  accentColor={member.color}
-                  testId={`team-card-${i}`}
-                  variant="team"
+                <div
+                  className="relative group rounded-2xl overflow-hidden founder-card"
+                  style={{
+                    background: "rgba(14,19,36,0.6)",
+                    border: "1px solid rgba(232,240,238,0.06)",
+                    ["--founder-accent" as string]: founder.accent,
+                  }}
+                  data-testid={`team-card-${i}`}
                 >
-                  <div className="flex gap-6 items-start">
-                    <motion.div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-sm font-bold"
+                  <div className="relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
+                    <img
+                      src={founder.photo}
+                      alt={founder.name}
+                      className="w-full h-full object-cover object-top founder-photo"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute inset-0 pointer-events-none"
                       style={{
-                        background: `${member.color}12`,
-                        border: `1px solid ${member.color}22`,
-                        color: member.color,
-                        letterSpacing: "0.02em",
+                        background: `linear-gradient(180deg, transparent 40%, rgba(5,7,13,0.6) 75%, rgba(5,7,13,0.95) 100%)`,
                       }}
-                      whileHover={{ scale: 1.06 }}
-                      transition={{ duration: TIMING.micro }}
-                    >
-                      {member.initials}
-                    </motion.div>
-                    <div className="flex-1 min-w-0">
-                      <div
-                        className="font-semibold text-sm mb-0.5"
-                        style={{ color: "#E8F0EE" }}
-                      >
-                        {member.name}
-                      </div>
-                      <div
-                        className="text-xs mb-3 font-medium"
-                        style={{ color: member.color, opacity: 0.8 }}
-                      >
-                        {member.role}
-                      </div>
-                      <p
-                        className="text-sm leading-relaxed"
-                        style={{
-                          color: "rgba(232,240,238,0.45)",
-                          lineHeight: "1.65",
-                        }}
-                      >
-                        {member.description}
-                      </p>
-                    </div>
+                    />
+                    <div
+                      className="absolute bottom-0 left-0 right-0 h-px"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${founder.accent}40, transparent)`,
+                      }}
+                    />
                   </div>
-                </GlassCard>
+
+                  <div className="p-6 text-center">
+                    <h3
+                      className="font-bold text-lg mb-1 tracking-tight"
+                      style={{ color: "#E8F0EE", letterSpacing: "-0.01em" }}
+                    >
+                      {founder.name}
+                    </h3>
+                    <p
+                      className="text-xs font-semibold tracking-wide uppercase"
+                      style={{ color: founder.accent, opacity: 0.85 }}
+                    >
+                      {founder.role}
+                    </p>
+                  </div>
+                </div>
               </StaggeredCard>
             ))}
           </div>
