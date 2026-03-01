@@ -914,7 +914,7 @@ export default function IgrixPage() {
                 href="https://www.linkedin.com/company/arthaura-inc/posts/?feedView=all"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-nav-link flex items-center justify-center w-9 h-9 rounded-md mt-1"
+                className="footer-nav-link inline-flex items-center justify-center w-8 h-8 rounded-md mt-1"
                 style={{
                   color: "rgba(232,240,238,0.4)",
                   border: "1px solid rgba(232,240,238,0.08)",
