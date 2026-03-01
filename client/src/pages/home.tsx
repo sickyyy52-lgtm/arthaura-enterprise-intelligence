@@ -1109,15 +1109,17 @@ export default function Home() {
                 href="https://www.linkedin.com/company/arthaura-inc/posts/?feedView=all"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-nav-link inline-flex items-center justify-center w-8 h-8 rounded-md mt-1"
+                className="inline-flex items-center justify-center rounded-md"
                 style={{
+                  width: 32,
+                  height: 32,
                   color: "rgba(232,240,238,0.4)",
                   border: "1px solid rgba(232,240,238,0.08)",
                   background: "rgba(232,240,238,0.03)",
                 }}
                 data-testid="footer-linkedin-logo"
               >
-                <SiLinkedin size={16} />
+                <SiLinkedin size={14} />
               </a>
             </div>
 
