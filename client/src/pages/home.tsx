@@ -11,7 +11,6 @@ import {
   Shield,
   Zap,
   Globe,
-  CheckCircle2,
   ArrowRight,
   ChevronRight,
   Cpu,
@@ -294,7 +293,7 @@ export default function Home() {
       { label: "IGRIX", href: "/igrix" },
 
       { label: "Team", href: "#team" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
     ],
     []
   );
@@ -412,7 +411,7 @@ export default function Home() {
 
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#contact"
+              href="/contact"
               className="text-sm font-medium px-5 py-2 rounded-md nav-cta-button"
               data-testid="button-nav-contact"
             >
@@ -451,7 +450,7 @@ export default function Home() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/contact"
               className="text-sm font-semibold px-5 py-2.5 rounded-md text-center mt-2"
               style={{
                 background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
@@ -673,7 +672,7 @@ export default function Home() {
                 <ChevronRight size={16} />
               </a>
               <a
-                href="#contact"
+                href="/contact"
                 className="hero-cta-ghost inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
                 data-testid="button-hero-contact"
               >
@@ -1032,7 +1031,7 @@ export default function Home() {
                 must not fail, we want to hear from you.
               </p>
               <a
-                href="mailto:careers@arthaura.com"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-md font-semibold text-sm cta-careers"
                 data-testid="button-careers"
               >
@@ -1041,98 +1040,6 @@ export default function Home() {
               </a>
             </div>
           </FadeInUp>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section
-        id="contact"
-        className="relative py-20 lg:py-28 overflow-hidden"
-        data-testid="section-contact"
-      >
-        <ParallaxGlow
-          color="#00F5D4"
-          size={600}
-          x="50%"
-          y="40%"
-          opacity={0.06}
-          speed={0.3}
-        />
-        <ParallaxGlow
-          color="#00D9FF"
-          size={400}
-          x="10%"
-          y="70%"
-          opacity={0.05}
-          speed={0.2}
-        />
-
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center">
-            <FadeInUp>
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div
-                  className="h-px w-10"
-                  style={{ background: "#00F5D4" }}
-                />
-                <span
-                  className="text-xs font-semibold tracking-[0.22em] uppercase"
-                  style={{ color: "#00F5D4" }}
-                >
-                  Contact
-                </span>
-                <div
-                  className="h-px w-10"
-                  style={{ background: "#00F5D4" }}
-                />
-              </div>
-            </FadeInUp>
-
-            <FadeInUp delay={0.1}>
-              <h2
-                className="font-bold tracking-tight mb-6 leading-tight"
-                style={{
-                  fontSize: "clamp(32px, 4.5vw, 56px)",
-                  letterSpacing: "-0.03em",
-                  color: "#E8F0EE",
-                }}
-                data-testid="text-contact-headline"
-              >
-                Ready to deploy{" "}
-                <span
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #00F5D4, #00D9FF)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  sovereign AI?
-                </span>
-              </h2>
-            </FadeInUp>
-
-            <FadeInUp delay={0.2}>
-              <p
-                className="text-base lg:text-lg mb-12 leading-relaxed"
-                style={{
-                  color: "rgba(232,240,238,0.5)",
-                  lineHeight: "1.75",
-                }}
-              >
-                Whether you're evaluating IGRIX for your institution or
-                exploring a bespoke infrastructure deployment, our team
-                responds to qualified institutional inquiries within 24
-                hours.
-              </p>
-            </FadeInUp>
-
-            <FadeInUp delay={0.3}>
-              <ContactForm />
-            </FadeInUp>
-          </div>
-
         </div>
       </section>
 
@@ -1335,198 +1242,3 @@ function GlassCard({
   );
 }
 
-function ContactForm() {
-  const [form, setForm] = useState({
-    name: "",
-    org: "",
-    email: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: TIMING.standard, ease: EASE_REVEAL }}
-        className="rounded-2xl p-12 text-center"
-        style={{
-          background: "rgba(0,245,212,0.04)",
-          border: "1px solid rgba(0,245,212,0.15)",
-        }}
-        data-testid="contact-success"
-      >
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: EASE_REVEAL }}
-          className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
-          style={{
-            background: "rgba(0,245,212,0.1)",
-            border: "1px solid rgba(0,245,212,0.2)",
-          }}
-        >
-          <CheckCircle2 size={24} style={{ color: "#00F5D4" }} />
-        </motion.div>
-        <h3
-          className="font-bold text-xl mb-3"
-          style={{ color: "#E8F0EE" }}
-        >
-          Message received.
-        </h3>
-        <p
-          className="text-sm"
-          style={{ color: "rgba(232,240,238,0.5)" }}
-        >
-          Our institutional team will respond within 24 hours.
-        </p>
-      </motion.div>
-    );
-  }
-
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-2xl p-8 lg:p-10 flex flex-col gap-4 text-left"
-      style={{
-        background: "rgba(14,19,36,0.9)",
-        border: "1px solid rgba(232,240,238,0.06)",
-      }}
-      data-testid="contact-form"
-    >
-      <div className="grid md:grid-cols-2 gap-4">
-        <FormField
-          label="Full Name"
-          type="text"
-          value={form.name}
-          onChange={(v) => setForm({ ...form, name: v })}
-          placeholder="Jane Smith"
-          testId="input-name"
-        />
-        <FormField
-          label="Organisation"
-          type="text"
-          value={form.org}
-          onChange={(v) => setForm({ ...form, org: v })}
-          placeholder="Your Institution"
-          testId="input-org"
-        />
-      </div>
-
-      <FormField
-        label="Institutional Email"
-        type="email"
-        value={form.email}
-        onChange={(v) => setForm({ ...form, email: v })}
-        placeholder="jane@institution.com"
-        testId="input-email"
-      />
-
-      <div className="flex flex-col gap-2">
-        <label
-          className="text-xs font-medium"
-          style={{ color: "rgba(232,240,238,0.5)" }}
-        >
-          Message
-        </label>
-        <textarea
-          value={form.message}
-          onChange={(e) => setForm({ ...form, message: e.target.value })}
-          required
-          placeholder="Describe your infrastructure requirements or inquiry..."
-          rows={4}
-          className="form-input-field rounded-md px-4 py-3 text-sm outline-none resize-none"
-          style={{
-            background: "rgba(232,240,238,0.04)",
-            border: "1px solid rgba(232,240,238,0.1)",
-            color: "#E8F0EE",
-          }}
-          data-testid="input-message"
-        />
-      </div>
-
-      <button
-        type="submit"
-        disabled={loading}
-        className={`mt-2 flex items-center justify-center gap-2 py-3.5 rounded-md font-semibold text-sm ${loading ? "" : "cta-primary"}`}
-        style={{
-          background: loading
-            ? "rgba(0,245,212,0.5)"
-            : "linear-gradient(135deg, #00F5D4, #00D9FF)",
-          color: "#05070D",
-          cursor: loading ? "not-allowed" : "pointer",
-        }}
-        data-testid="button-contact-submit"
-      >
-        {loading ? (
-          <>
-            <div
-              className="w-4 h-4 rounded-full border-2 border-t-transparent animate-spin"
-              style={{
-                borderColor: "rgba(5,7,13,0.3)",
-                borderTopColor: "transparent",
-              }}
-            />
-            Sending...
-          </>
-        ) : (
-          <>
-            Send Inquiry
-            <ArrowRight size={14} />
-          </>
-        )}
-      </button>
-    </form>
-  );
-}
-
-function FormField({
-  label,
-  type,
-  value,
-  onChange,
-  placeholder,
-  testId,
-}: {
-  label: string;
-  type: string;
-  value: string;
-  onChange: (v: string) => void;
-  placeholder: string;
-  testId: string;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label
-        className="text-xs font-medium"
-        style={{ color: "rgba(232,240,238,0.5)" }}
-      >
-        {label}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        required
-        placeholder={placeholder}
-        className="form-input-field rounded-md px-4 py-3 text-sm outline-none"
-        style={{
-          background: "rgba(232,240,238,0.04)",
-          border: "1px solid rgba(232,240,238,0.1)",
-          color: "#E8F0EE",
-        }}
-        data-testid={testId}
-      />
-    </div>
-  );
-}

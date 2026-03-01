@@ -265,7 +265,7 @@ const navLinks = [
   { label: "IGRIX", href: "/igrix" },
 
   { label: "Team", href: "/#team" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const performanceMetrics = [
@@ -514,7 +514,7 @@ export default function IgrixPage() {
               </a>
             ))}
             <a
-              href="/#contact"
+              href="/contact"
               className="nav-cta-button text-sm font-semibold px-5 py-2 rounded-md"
               data-testid="button-nav-contact"
             >
@@ -687,7 +687,7 @@ export default function IgrixPage() {
                     cannot compromise on data sovereignty.
                   </p>
                   <a
-                    href="/#contact"
+                    href="/contact"
                     className="cta-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-md font-semibold text-sm"
                     data-testid="button-igrix-contact"
                   >
