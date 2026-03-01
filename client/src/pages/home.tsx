@@ -318,6 +318,7 @@ export default function Home() {
 
   const navLinks = useMemo(
     () => [
+      { label: "Home", href: "#hero" },
       { label: "About", href: "#about" },
       { label: "IGRIX", href: "/igrix" },
       { label: "Performance", href: "#performance" },
@@ -553,6 +554,7 @@ export default function Home() {
       {/* HERO */}
       <section
         ref={heroRef}
+        id="hero"
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
         style={{ paddingTop: "64px" }}
         data-testid="section-hero"

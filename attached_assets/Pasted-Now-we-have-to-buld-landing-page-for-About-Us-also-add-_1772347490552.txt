@@ -1,0 +1,47 @@
+Now we have to buld landing page for About Us also add About Us on nav bar and link with About us landing Page
+landing page content :
+Hero page must like uploaded image for hero page "Building the future through innovation, dedication, and relentless pursuit of excellence" this is sub line
+then second section team intro like Know more about team second image uploaded only for reference don't get any content from that image only copy layout Photos of our 3 team members I already uploaded use that photos Now I am uploading contet and like uploaded image according to that image I first Aditya shelar image on left side and content on right then vimarsh mane image on right side and content left like uploaded image and sujal contetn then left side and content right side according to your design knowldge you have to work on that
+team content :
+1)Aditya Shelar
+
+Founder & Research Head
+The brain of the system
+
+Aditya leads the intellectual and research foundation of the organization. He is responsible for defining the core intelligence philosophy, long-term research direction, and architectural rigor behind every system we build. With a strong focus on first-principles thinking, Aditya ensures that every decision is grounded in clarity, logic, and future scalability rather than trends.
+
+He works deeply on intelligence models, reasoning frameworks, system architecture, and research alignment — translating complex theory into executable, real-world intelligence systems.
+
+Quote:
+
+“True intelligence isn’t about reacting faster ,it’s about understanding deeper.”
+
+2)Vimarsh Mane
+
+Business Management & Product Development
+The strategist who turns vision into execution
+
+Vimarsh bridges the gap between research and reality. He leads business strategy, product direction, and operational execution, ensuring that advanced intelligence systems translate into sustainable, usable, and scalable products. His role is critical in shaping how innovation reaches the market without compromising depth or integrity.
+
+From product structuring and roadmap planning to stakeholder alignment and go-to-market strategy, Vimarsh ensures that every build has purpose, viability, and long-term value.
+
+Quote:
+
+“A great product is where deep technology meets real human need.”
+
+3)Sujal Kapale
+
+Lead Designer & Agentic Framework Architect
+The mind behind experience and interaction
+
+Sujal leads design, experience architecture, and agentic system frameworks. He is responsible for shaping how users interact with intelligence visually, structurally, and cognitively. His work ensures that complex systems feel intuitive, precise, and human-centric without losing their technical depth.
+
+Beyond visual design, Sujal works on agent flows, interaction logic, and system behavior designing interfaces that don’t just look good, but think clearly alongside the user.
+
+Quote:
+
+“Design isn’t decoration — it’s how intelligence becomes usable.”
+
+in this section we have to link linkdin for all team member add linkdin button which looks on image also
+
+3rd section CTA which you have to add like we added on home page and at last footer like home page and linked this page with main home page and design and theme must like home page matches home page
