@@ -404,19 +404,19 @@ export default function Home() {
     () => [
       {
         name: "Aditya Shelar",
-        role: "Founder — Research Head",
+        role: "Founder",
         photo: adityaPhoto,
         accent: "#00F5D4",
       },
       {
         name: "Vimarsh Mane",
-        role: "Founder — Business & Product",
+        role: "Founder",
         photo: vimarshPhoto,
         accent: "#7B61FF",
       },
       {
         name: "Sujal Kapale",
-        role: "Founder — Design & Agentic Framework",
+        role: "Founder",
         photo: sujalPhoto,
         accent: "#00D9FF",
       },
