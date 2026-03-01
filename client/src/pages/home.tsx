@@ -19,6 +19,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { SiLinkedin } from "react-icons/si";
 import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
 import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
 import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";
@@ -1181,6 +1182,20 @@ export default function Home() {
               >
                 Terms of Service
               </span>
+              <a
+                href="https://www.linkedin.com/company/arthaura-inc/posts/?feedView=all"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-nav-link flex items-center justify-center w-8 h-8 rounded-md"
+                style={{
+                  color: "rgba(232,240,238,0.35)",
+                  border: "1px solid rgba(232,240,238,0.06)",
+                  background: "rgba(232,240,238,0.03)",
+                }}
+                data-testid="footer-linkedin"
+              >
+                <SiLinkedin size={14} />
+              </a>
             </div>
           </div>
         </div>
