@@ -403,12 +403,11 @@ export default function IgrixPage() {
                     backgroundClip: "text",
                   }}
                 >
-                  IGRIX —
-                </span>{" "}
+                  IGRIX
+                </span>
+                <br />
                 <span style={{ color: "#E8F0EE" }}>
-                  Institutional
-                  <br />
-                  Intelligence Platform
+                  Institutional Intelligence Platform
                 </span>
               </h1>
             </FadeInUp>
