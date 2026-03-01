@@ -642,10 +642,10 @@ export default function Home() {
               }}
               data-testid="text-hero-subheading"
             >
-              Arthaura builds auditable, fault-tolerant AI infrastructure for
-              financial institutions. Sovereign. Deterministic. Designed for the
-              latency demands and regulatory requirements of live capital
-              markets.
+              Arthaura is a foundational AI company. We don't wrap existing models
+              or adopt off-the-shelf frameworks. We research, architect, and build
+              original intelligence infrastructure — and then we deploy it in
+              products that work in the real world.
             </motion.p>
 
             <motion.div
