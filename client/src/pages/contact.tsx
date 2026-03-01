@@ -170,7 +170,12 @@ function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
+    const subject = encodeURIComponent(`Inquiry from ${form.name} — ${form.org}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nOrganisation: ${form.org}\nEmail: ${form.email}\n\n${form.message}`
+    );
+    window.location.href = `mailto:shelar.aditya@arthaura.com?subject=${subject}&body=${body}`;
+    await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
     setSubmitted(true);
   };
