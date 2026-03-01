@@ -16,6 +16,9 @@ import {
   Network,
   Layers,
   ArrowLeft,
+  Clock,
+  Activity,
+  Shield,
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -260,16 +263,196 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "IGRIX", href: "/igrix" },
-  { label: "Performance", href: "/#performance" },
+  { label: "Performance", href: "/igrix#performance" },
   { label: "Team", href: "/#team" },
   { label: "Contact", href: "/#contact" },
 ];
+
+const performanceMetrics = [
+  { label: "Mean Inference Latency", value: "2.12ms", bar: 95, color: "#00F5D4" },
+  { label: "P99 Latency Bound", value: "4.8ms", bar: 88, color: "#00D9FF" },
+  { label: "Pipeline Uptime SLA", value: "100%", bar: 100, color: "#00F5D4" },
+  { label: "Hash Collision Rate", value: "0.000%", bar: 100, color: "#7B61FF" },
+  { label: "Performance vs Baseline", value: "8–20×", bar: 90, color: "#9D4EDD" },
+  { label: "Failover Recovery Time", value: "<1ms", bar: 97, color: "#00D9FF" },
+];
+
+function MetricBar({ value, color }: { value: number; color: string }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: false });
+  const reducedMotion = usePrefersReducedMotion();
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ width: "0%" }}
+      animate={inView ? { width: `${value}%` } : { width: "0%" }}
+      transition={
+        reducedMotion
+          ? { duration: 0.01 }
+          : { duration: 1.4, delay: inView ? 0.2 : 0, ease: EASE_REVEAL }
+      }
+      className="h-full rounded-full"
+      style={{
+        background: `linear-gradient(90deg, ${color}80, ${color})`,
+        willChange: "width",
+      }}
+    />
+  );
+}
+
+function PerformanceKPI({
+  kpi,
+  index,
+}: {
+  kpi: { label: string; desc: string };
+  index: number;
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: false, margin: "-40px" });
+  const reducedMotion = usePrefersReducedMotion();
+  return (
+    <motion.div
+      ref={ref}
+      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      animate={inView ? { opacity: 1, scale: 1 } : reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      transition={
+        reducedMotion
+          ? { duration: 0.01 }
+          : { duration: TIMING.reveal, delay: inView ? index * 0.08 : 0, ease: EASE_REVEAL }
+      }
+      className="px-5 py-4 rounded-lg"
+      style={{
+        background: "rgba(0,245,212,0.05)",
+        border: "1px solid rgba(0,245,212,0.1)",
+        willChange: "transform, opacity",
+      }}
+      data-testid={`kpi-${index}`}
+    >
+      <div
+        className="text-2xl font-bold tracking-tight mb-0.5"
+        style={{
+          background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          letterSpacing: "-0.025em",
+        }}
+      >
+        {kpi.label}
+      </div>
+      <div className="text-xs" style={{ color: "rgba(232,240,238,0.45)" }}>
+        {kpi.desc}
+      </div>
+    </motion.div>
+  );
+}
+
+function AnimatedCounter({
+  target,
+  suffix = "",
+  prefix = "",
+  active,
+}: {
+  target: string;
+  suffix?: string;
+  prefix?: string;
+  active: boolean;
+}) {
+  const [display, setDisplay] = useState("0");
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (!active) { setDisplay("0"); return; }
+    const numTarget = parseFloat(target.replace(/[^0-9.]/g, ""));
+    if (isNaN(numTarget)) { setDisplay(target); return; }
+    if (reducedMotion) {
+      const decimals = target.includes(".") ? target.split(".")[1]?.length || 0 : 0;
+      setDisplay(numTarget.toFixed(decimals));
+      return;
+    }
+    const duration = 1800;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = eased * numTarget;
+      const decimals = target.includes(".") ? target.split(".")[1]?.length || 0 : 0;
+      setDisplay(current.toFixed(decimals));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [active, target, reducedMotion]);
+
+  return (
+    <span>
+      {prefix}{display}{suffix}
+    </span>
+  );
+}
+
+function PerfStatCell({
+  item,
+  index,
+}: {
+  item: { icon: typeof Clock; label: string; value: string; sub: string };
+  index: number;
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: false, margin: "-40px" });
+  const reducedMotion = usePrefersReducedMotion();
+  const numMatch = item.value.match(/^(\d+\.?\d*)/);
+  const numericPart = numMatch ? numMatch[1] : item.value;
+  const suffixPart = numMatch ? item.value.slice(numMatch[1].length) : "";
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+      animate={inView ? { opacity: 1, y: 0 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+      transition={
+        reducedMotion
+          ? { duration: 0.01 }
+          : { duration: TIMING.reveal, delay: inView ? index * TIMING.staggerCard : 0, ease: EASE_REVEAL }
+      }
+      className="flex flex-col gap-2 px-6 py-6"
+      style={{ background: "rgba(11,15,28,0.92)", willChange: "transform, opacity" }}
+    >
+      <item.icon size={16} style={{ color: "#00F5D4", opacity: 0.7 }} />
+      <div
+        className="text-xl lg:text-2xl font-bold"
+        style={{
+          background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          letterSpacing: "-0.02em",
+        }}
+      >
+        <AnimatedCounter target={numericPart} suffix={suffixPart} active={inView} />
+      </div>
+      <div className="text-xs font-medium" style={{ color: "rgba(232,240,238,0.7)" }}>
+        {item.label}
+      </div>
+      <div className="text-xs" style={{ color: "rgba(232,240,238,0.35)" }}>
+        {item.sub}
+      </div>
+    </motion.div>
+  );
+}
 
 export default function IgrixPage() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (window.location.hash) {
+      setTimeout(() => {
+        const el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   useEffect(() => {
@@ -533,6 +716,134 @@ export default function IgrixPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          </FadeInUp>
+        </div>
+      </section>
+
+      <section
+        id="performance"
+        className="relative py-20 lg:py-28 overflow-hidden"
+        data-testid="section-performance"
+      >
+        <ParallaxGlow color="#00F5D4" size={500} x="10%" y="30%" opacity={0.06} speed={0.3} />
+        <ParallaxGlow color="#9D4EDD" size={400} x="90%" y="70%" opacity={0.07} speed={0.2} />
+
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-2 gap-20 items-start">
+            <div>
+              <FadeInUp>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="h-px w-10" style={{ background: "#00F5D4" }} />
+                  <span
+                    className="text-xs font-semibold tracking-[0.22em] uppercase"
+                    style={{ color: "#00F5D4" }}
+                  >
+                    Performance
+                  </span>
+                </div>
+              </FadeInUp>
+
+              <FadeInUp delay={0.1}>
+                <h2
+                  className="font-bold tracking-tight mb-6 leading-tight"
+                  style={{
+                    fontSize: "clamp(32px, 4vw, 52px)",
+                    color: "#E8F0EE",
+                    letterSpacing: "-0.03em",
+                  }}
+                  data-testid="text-performance-headline"
+                >
+                  Production-grade benchmarks.{" "}
+                  <span
+                    style={{
+                      background: "linear-gradient(90deg, #00F5D4, #00D9FF)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    Live market conditions.
+                  </span>
+                </h2>
+              </FadeInUp>
+
+              <FadeInUp delay={0.2}>
+                <p
+                  className="text-base lg:text-lg leading-relaxed mb-8"
+                  style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
+                >
+                  Every number shown here is measured in production — not a
+                  synthetic benchmark. Arthaura systems are tested under peak
+                  order flow conditions representing the
+                  highest-volatility sessions of the year.
+                </p>
+              </FadeInUp>
+
+              <FadeInUp delay={0.3}>
+                <div className="flex flex-wrap gap-4 mb-10">
+                  {[
+                    { label: "8–20×", desc: "Faster than baseline" },
+                    { label: "100%", desc: "Uptime SLA" },
+                    { label: "0%", desc: "Hash collisions" },
+                  ].map((kpi, i) => (
+                    <PerformanceKPI key={i} kpi={kpi} index={i} />
+                  ))}
+                </div>
+              </FadeInUp>
+            </div>
+
+            <div className="flex flex-col gap-5" data-testid="performance-metrics">
+              {performanceMetrics.map((metric, i) => (
+                <StaggeredCard key={i} index={i}>
+                  <div
+                    className="rounded-xl p-5"
+                    style={{
+                      background: "rgba(14,19,36,0.8)",
+                      border: "1px solid rgba(232,240,238,0.05)",
+                    }}
+                    data-testid={`metric-${i}`}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-sm" style={{ color: "rgba(232,240,238,0.55)" }}>
+                        {metric.label}
+                      </span>
+                      <span
+                        className="text-sm font-bold"
+                        style={{ color: metric.color, letterSpacing: "-0.01em" }}
+                      >
+                        {metric.value}
+                      </span>
+                    </div>
+                    <div
+                      className="h-1 rounded-full overflow-hidden"
+                      style={{ background: "rgba(232,240,238,0.06)" }}
+                    >
+                      <MetricBar value={metric.bar} color={metric.color} />
+                    </div>
+                  </div>
+                </StaggeredCard>
+              ))}
+            </div>
+          </div>
+
+          <FadeInUp delay={0.2}>
+            <div
+              className="mt-24 rounded-2xl p-8 lg:p-12 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden"
+              style={{
+                background: "rgba(0,245,212,0.06)",
+                border: "1px solid rgba(0,245,212,0.1)",
+              }}
+              data-testid="performance-stats-grid"
+            >
+              {[
+                { icon: Clock, label: "Mean Latency", value: "2.12ms", sub: "Production measured" },
+                { icon: Zap, label: "Performance Gain", value: "8–20×", sub: "vs. baseline models" },
+                { icon: Activity, label: "Pipeline Uptime", value: "100%", sub: "Live market verified" },
+                { icon: Shield, label: "Collision Rate", value: "0.000%", sub: "Cryptographic integrity" },
+              ].map((item, i) => (
+                <PerfStatCell key={i} item={item} index={i} />
+              ))}
             </div>
           </FadeInUp>
         </div>
