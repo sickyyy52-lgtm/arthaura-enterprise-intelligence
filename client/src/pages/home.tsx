@@ -1197,7 +1197,7 @@ export default function Home() {
           </div>
 
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[900px] mx-auto"
+            className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-[1000px] mx-auto"
             data-testid="team-grid"
           >
             {founders.map((founder, i) => (
@@ -1211,7 +1211,7 @@ export default function Home() {
                   }}
                   data-testid={`team-card-${i}`}
                 >
-                  <div className="relative overflow-hidden" style={{ aspectRatio: "4/5" }}>
+                  <div className="relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
                     <img
                       src={founder.photo}
                       alt={founder.name}
@@ -1232,15 +1232,15 @@ export default function Home() {
                     />
                   </div>
 
-                  <div className="p-5 text-center">
+                  <div className="p-6 text-center">
                     <h3
-                      className="font-bold text-base mb-1 tracking-tight"
+                      className="font-bold text-lg mb-1.5 tracking-tight"
                       style={{ color: "#E8F0EE", letterSpacing: "-0.01em" }}
                     >
                       {founder.name}
                     </h3>
                     <p
-                      className="text-[11px] font-semibold tracking-wide uppercase"
+                      className="text-xs font-semibold tracking-widest uppercase"
                       style={{ color: founder.accent, opacity: 0.85 }}
                     >
                       {founder.role}
