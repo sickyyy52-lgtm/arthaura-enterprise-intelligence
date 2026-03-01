@@ -257,6 +257,7 @@ const igrixFeatures = [
 ];
 
 const navLinks = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "IGRIX", href: "/igrix" },
   { label: "Performance", href: "/#performance" },
@@ -538,8 +539,10 @@ export default function IgrixPage() {
       </section>
 
       <footer
-        className="relative pt-16 pb-10 overflow-hidden"
-        style={{ background: "linear-gradient(180deg, #05070D 0%, #030508 100%)" }}
+        className="relative pt-20 pb-12 overflow-hidden"
+        style={{
+          background: "linear-gradient(180deg, #05070D 0%, #030508 100%)",
+        }}
         data-testid="footer"
       >
         <div
@@ -548,27 +551,138 @@ export default function IgrixPage() {
             background: "linear-gradient(90deg, transparent 0%, rgba(0,245,212,0.15) 30%, rgba(0,217,255,0.12) 70%, transparent 100%)",
           }}
         />
+
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none"
+          style={{
+            width: "400px",
+            height: "200px",
+            background: "radial-gradient(ellipse at center, rgba(0,245,212,0.03) 0%, transparent 70%)",
+          }}
+        />
+
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <Link href="/" className="flex items-center gap-3">
-              <div
-                className="w-6 h-6 rounded-sm flex items-center justify-center"
-                style={{ background: "linear-gradient(135deg, #00F5D4, #00D9FF)" }}
-              >
-                <span className="text-[9px] font-black" style={{ color: "#05070D" }}>A</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mb-16">
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-3 relative">
+                <div
+                  className="absolute -left-3 -top-3 w-16 h-16 pointer-events-none"
+                  style={{
+                    background: "radial-gradient(circle, rgba(0,245,212,0.06) 0%, transparent 70%)",
+                  }}
+                />
+                <div
+                  className="w-7 h-7 rounded-sm flex items-center justify-center relative"
+                  style={{
+                    background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
+                  }}
+                >
+                  <span
+                    className="text-[10px] font-black"
+                    style={{ color: "#05070D" }}
+                  >
+                    A
+                  </span>
+                </div>
+                <span
+                  className="text-sm font-semibold tracking-wide"
+                  style={{ color: "rgba(232,240,238,0.6)" }}
+                >
+                  ARTHAURA
+                </span>
               </div>
-              <span
-                className="text-sm font-semibold"
-                style={{ color: "rgba(232,240,238,0.5)", letterSpacing: "-0.02em" }}
+              <p
+                className="text-sm leading-relaxed max-w-xs"
+                style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                ARTHAURA
+                Sovereign AI infrastructure for institutional finance.
+                Auditable. Deterministic. Built for markets that never sleep.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <span
+                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
+                style={{ color: "rgba(232,240,238,0.25)" }}
+              >
+                Navigation
               </span>
-            </Link>
+              <div className="flex flex-col gap-3">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="footer-nav-link text-sm"
+                    style={{ color: "rgba(232,240,238,0.4)" }}
+                    data-testid={`footer-link-${link.label.toLowerCase()}`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <span
+                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
+                style={{ color: "rgba(232,240,238,0.25)" }}
+              >
+                Contact
+              </span>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="mailto:info@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-info"
+                >
+                  info@arthaura.com
+                </a>
+                <a
+                  href="mailto:institutions@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-institutions"
+                >
+                  institutions@arthaura.com
+                </a>
+                <a
+                  href="mailto:careers@arthaura.com"
+                  className="footer-nav-link text-sm"
+                  style={{ color: "rgba(232,240,238,0.4)" }}
+                  data-testid="footer-contact-careers"
+                >
+                  careers@arthaura.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+            style={{
+              borderTop: "1px solid rgba(232,240,238,0.04)",
+            }}
+          >
             <div
               className="text-[11px]"
               style={{ color: "rgba(232,240,238,0.18)" }}
             >
               © 2026 Arthaura Technologies Pvt. Ltd. All rights reserved.
+            </div>
+            <div className="flex items-center gap-6">
+              <span
+                className="text-[11px]"
+                style={{ color: "rgba(232,240,238,0.15)" }}
+              >
+                Privacy Policy
+              </span>
+              <span
+                className="text-[11px]"
+                style={{ color: "rgba(232,240,238,0.15)" }}
+              >
+                Terms of Service
+              </span>
             </div>
           </div>
         </div>
