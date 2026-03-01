@@ -404,19 +404,19 @@ export default function Home() {
     () => [
       {
         name: "Aditya Shelar",
-        role: "Founder & Research Head",
+        role: "Founder — Research Head",
         photo: adityaPhoto,
         accent: "#00F5D4",
       },
       {
         name: "Vimarsh Mane",
-        role: "Business Management & Product Development",
+        role: "Founder — Business & Product",
         photo: vimarshPhoto,
         accent: "#7B61FF",
       },
       {
         name: "Sujal Kapale",
-        role: "Lead Designer & Agentic Framework",
+        role: "Founder — Design & Agentic Framework",
         photo: sujalPhoto,
         accent: "#00D9FF",
       },
@@ -1197,13 +1197,13 @@ export default function Home() {
           </div>
 
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[900px] mx-auto"
             data-testid="team-grid"
           >
             {founders.map((founder, i) => (
               <StaggeredCard key={i} index={i}>
                 <div
-                  className="relative group rounded-2xl overflow-hidden founder-card"
+                  className="relative group rounded-xl overflow-hidden founder-card"
                   style={{
                     background: "rgba(14,19,36,0.6)",
                     border: "1px solid rgba(232,240,238,0.06)",
@@ -1211,7 +1211,7 @@ export default function Home() {
                   }}
                   data-testid={`team-card-${i}`}
                 >
-                  <div className="relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
+                  <div className="relative overflow-hidden" style={{ aspectRatio: "4/5" }}>
                     <img
                       src={founder.photo}
                       alt={founder.name}
@@ -1232,15 +1232,15 @@ export default function Home() {
                     />
                   </div>
 
-                  <div className="p-6 text-center">
+                  <div className="p-5 text-center">
                     <h3
-                      className="font-bold text-lg mb-1 tracking-tight"
+                      className="font-bold text-base mb-1 tracking-tight"
                       style={{ color: "#E8F0EE", letterSpacing: "-0.01em" }}
                     >
                       {founder.name}
                     </h3>
                     <p
-                      className="text-xs font-semibold tracking-wide uppercase"
+                      className="text-[11px] font-semibold tracking-wide uppercase"
                       style={{ color: founder.accent, opacity: 0.85 }}
                     >
                       {founder.role}
