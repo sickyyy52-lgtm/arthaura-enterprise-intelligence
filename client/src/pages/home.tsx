@@ -292,7 +292,7 @@ export default function Home() {
       { label: "Home", href: "#hero" },
       { label: "About", href: "#about" },
       { label: "IGRIX", href: "/igrix" },
-      { label: "Performance", href: "/igrix#performance" },
+
       { label: "Team", href: "#team" },
       { label: "Contact", href: "#contact" },
     ],

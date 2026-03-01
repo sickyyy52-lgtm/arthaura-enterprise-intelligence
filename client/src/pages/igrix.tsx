@@ -263,7 +263,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "IGRIX", href: "/igrix" },
-  { label: "Performance", href: "/igrix#performance" },
+
   { label: "Team", href: "/#team" },
   { label: "Contact", href: "/#contact" },
 ];
