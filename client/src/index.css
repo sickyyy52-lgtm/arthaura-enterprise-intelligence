@@ -301,11 +301,11 @@
 }
 
 .form-input-field {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1);
 }
 .form-input-field:focus {
   border-color: rgba(0, 245, 212, 0.35) !important;
-  box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.06), 0 0 20px rgba(0, 245, 212, 0.04);
 }
 .form-input-field::placeholder {
   color: rgba(232, 240, 238, 0.2);
@@ -323,6 +323,22 @@
     transform: translateX(200%) skewX(-15deg);
     opacity: 0;
   }
+}
+
+@keyframes shine-sweep {
+  0% { transform: translateX(-100%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(250%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 .shimmer-card {
@@ -353,8 +369,8 @@
   display: inline-flex;
 }
 .icon-hover-container:hover svg {
-  filter: drop-shadow(0 0 4px var(--icon-accent, #00F5D4));
-  transition: filter 0.15s ease;
+  filter: drop-shadow(0 0 6px var(--icon-accent, #00F5D4));
+  transition: filter 0.2s cubic-bezier(0.22,1,0.36,1);
 }
 
 html {
@@ -362,7 +378,7 @@ html {
 }
 
 .nav-header-transition {
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.4s cubic-bezier(0.22,1,0.36,1), backdrop-filter 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.4s cubic-bezier(0.22,1,0.36,1);
   border-bottom: 1px solid transparent;
 }
 .nav-header-top {
@@ -372,8 +388,8 @@ html {
 }
 .nav-header-scrolled {
   background-color: rgba(5, 7, 13, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
   border-bottom-color: rgba(0, 245, 212, 0.08);
 }
 
@@ -381,82 +397,141 @@ html {
   color: #00F5D4;
   border: 1px solid rgba(0, 245, 212, 0.25);
   background: rgba(0, 245, 212, 0.04);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s cubic-bezier(0.22,1,0.36,1), transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,245,212,0.08), transparent);
+  transition: none;
 }
 .nav-cta-button:hover {
   background: rgba(0, 245, 212, 0.1);
   border-color: rgba(0, 245, 212, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,245,212,0.1);
+}
+.nav-cta-button:hover::before {
+  animation: shine-sweep 0.6s ease-out forwards;
+}
+.nav-cta-button:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 .cta-primary {
   background: linear-gradient(135deg, #00F5D4, #00D9FF);
   color: #05070D;
   box-shadow: 0 0 32px rgba(0, 245, 212, 0.25), 0 0 64px rgba(0, 245, 212, 0.1);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.cta-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  pointer-events: none;
 }
 .cta-primary:hover {
-  box-shadow: 0 0 48px rgba(0, 245, 212, 0.4), 0 0 96px rgba(0, 245, 212, 0.15);
+  box-shadow: 0 0 48px rgba(0, 245, 212, 0.4), 0 0 96px rgba(0, 245, 212, 0.15), 0 8px 32px rgba(0,245,212,0.2);
+  transform: translateY(-2px);
+}
+.cta-primary:hover::after {
+  animation: shine-sweep 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.cta-primary:active {
+  transform: translateY(0px) scale(0.97);
+  box-shadow: 0 0 24px rgba(0, 245, 212, 0.3), 0 0 48px rgba(0, 245, 212, 0.1);
 }
 
 .cta-secondary {
   color: #E8F0EE;
   border: 1px solid rgba(232, 240, 238, 0.15);
   background: rgba(232, 240, 238, 0.04);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s cubic-bezier(0.22,1,0.36,1), transform 0.25s cubic-bezier(0.22,1,0.36,1);
 }
 .cta-secondary:hover {
   background: rgba(232, 240, 238, 0.08);
   border-color: rgba(232, 240, 238, 0.25);
+  transform: translateY(-1px);
+}
+.cta-secondary:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 .cta-careers {
   background: linear-gradient(135deg, #7B61FF, #9D4EDD);
   color: #FFFFFF;
   box-shadow: 0 0 24px rgba(123, 97, 255, 0.2);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.cta-careers::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  pointer-events: none;
 }
 .cta-careers:hover {
-  box-shadow: 0 0 40px rgba(123, 97, 255, 0.4);
+  box-shadow: 0 0 40px rgba(123, 97, 255, 0.4), 0 8px 32px rgba(123,97,255,0.15);
+  transform: translateY(-2px);
+}
+.cta-careers:hover::after {
+  animation: shine-sweep 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.cta-careers:active {
+  transform: translateY(0px) scale(0.97);
 }
 
 .about-igrix-link {
   color: #00F5D4;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 0.2s cubic-bezier(0.22,1,0.36,1), transform 0.25s cubic-bezier(0.22,1,0.36,1);
 }
 .about-igrix-link:hover {
   color: #00D9FF;
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .glass-card-hover {
-  transition: border-color 0.3s ease;
+  transition: border-color 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 .glass-card-hover:hover {
-  border-color: color-mix(in srgb, var(--card-accent, #00F5D4) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--card-accent, #00F5D4) 18%, transparent) !important;
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--card-accent, #00F5D4) 8%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--card-accent, #00F5D4) 6%, transparent);
 }
 
 .founder-card {
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
 }
 .founder-card:hover {
-  border-color: color-mix(in srgb, var(--founder-accent, #00F5D4) 20%, transparent) !important;
-  box-shadow: 0 8px 40px color-mix(in srgb, var(--founder-accent, #00F5D4) 8%, transparent),
-              0 0 0 1px color-mix(in srgb, var(--founder-accent, #00F5D4) 10%, transparent);
+  border-color: color-mix(in srgb, var(--founder-accent, #00F5D4) 25%, transparent) !important;
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--founder-accent, #00F5D4) 10%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--founder-accent, #00F5D4) 12%, transparent),
+              0 0 80px color-mix(in srgb, var(--founder-accent, #00F5D4) 4%, transparent);
+  transform: translateY(-6px) scale(1.015);
 }
 .founder-photo {
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+  transition: transform 0.7s cubic-bezier(0.22,1,0.36,1), filter 0.5s cubic-bezier(0.22,1,0.36,1);
   filter: grayscale(30%) brightness(0.9);
 }
 .founder-card:hover .founder-photo {
-  transform: scale(1.04);
-  filter: grayscale(0%) brightness(1);
+  transform: scale(1.06);
+  filter: grayscale(0%) brightness(1.02);
 }
 
 .contact-link-hover {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
 }
 .contact-link-hover:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .hero-grid-texture {
@@ -471,17 +546,34 @@ html {
 .hero-headline-glow {
   background: radial-gradient(ellipse at center, rgba(0,245,212,0.06) 0%, rgba(0,217,255,0.03) 40%, transparent 70%);
   filter: blur(60px);
+  animation: pulse-glow 4s ease-in-out infinite;
 }
 
 .hero-cta-primary {
   background: linear-gradient(135deg, #00F5D4, #00D9FF);
   color: #05070D;
   box-shadow: 0 0 32px rgba(0,245,212,0.2), 0 0 64px rgba(0,245,212,0.08);
-  transition: box-shadow 0.3s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+  transition: box-shadow 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  pointer-events: none;
 }
 .hero-cta-primary:hover {
-  box-shadow: 0 0 48px rgba(0,245,212,0.35), 0 0 96px rgba(0,245,212,0.12);
-  transform: translateY(-2px);
+  box-shadow: 0 0 48px rgba(0,245,212,0.35), 0 0 96px rgba(0,245,212,0.12), 0 12px 40px rgba(0,245,212,0.2);
+  transform: translateY(-3px);
+}
+.hero-cta-primary:hover::after {
+  animation: shine-sweep 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-cta-primary:active {
+  transform: translateY(-1px) scale(0.97);
+  box-shadow: 0 0 32px rgba(0,245,212,0.25), 0 0 48px rgba(0,245,212,0.1);
 }
 
 .hero-cta-ghost {
@@ -489,21 +581,36 @@ html {
   border: 1px solid rgba(232,240,238,0.12);
   background: rgba(232,240,238,0.03);
   box-shadow: 0 0 0 0 transparent;
-  transition: border-color 0.3s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.3s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94), background-color 0.3s ease;
+  transition: border-color 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1), transform 0.35s cubic-bezier(0.22,1,0.36,1), background-color 0.35s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta-ghost::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,245,212,0.06), transparent);
+  pointer-events: none;
 }
 .hero-cta-ghost:hover {
   border-color: rgba(0,245,212,0.25);
-  box-shadow: 0 0 20px rgba(0,245,212,0.06);
+  box-shadow: 0 0 24px rgba(0,245,212,0.08), 0 8px 24px rgba(0,0,0,0.2);
   background: rgba(232,240,238,0.05);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+.hero-cta-ghost:hover::after {
+  animation: shine-sweep 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-cta-ghost:active {
+  transform: translateY(-1px) scale(0.97);
 }
 
 .hero-stats-panel {
   background: rgba(11,15,28,0.6);
   border: 1px solid rgba(0,245,212,0.08);
   border-radius: 16px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   box-shadow:
     inset 0 1px 0 0 rgba(255,255,255,0.03),
     inset 0 -1px 0 0 rgba(0,0,0,0.2),
@@ -512,10 +619,10 @@ html {
 
 .hero-stat-cell {
   position: relative;
-  transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
 }
 .hero-stat-cell:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .hero-stat-divider::after {
@@ -536,7 +643,7 @@ html {
 .footer-nav-link {
   position: relative;
   display: inline-block;
-  transition: color 0.2s ease;
+  transition: color 0.25s cubic-bezier(0.22,1,0.36,1);
   width: fit-content;
 }
 .footer-nav-link::after {
@@ -547,8 +654,8 @@ html {
   width: 0;
   height: 1px;
   background: #00F5D4;
-  box-shadow: 0 0 6px rgba(0,245,212,0.3);
-  transition: width 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+  box-shadow: 0 0 8px rgba(0,245,212,0.4);
+  transition: width 0.35s cubic-bezier(0.22,1,0.36,1);
 }
 .footer-nav-link:hover {
   color: rgba(0,245,212,0.7) !important;
@@ -561,7 +668,7 @@ html {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 .mobile-menu-panel > div {
   overflow: hidden;
@@ -575,18 +682,29 @@ html {
   opacity: 0;
 }
 
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0,245,212,0.12) 25%, rgba(0,217,255,0.08) 75%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shimmer-card::before {
     animation: none !important;
     opacity: 0 !important;
   }
+  .hero-headline-glow {
+    animation: none !important;
+  }
   .nav-link-hover .nav-underline,
   .form-input-field,
   .nav-header-transition,
   .nav-cta-button,
+  .nav-cta-button::before,
   .cta-primary,
+  .cta-primary::after,
   .cta-secondary,
   .cta-careers,
+  .cta-careers::after,
   .about-igrix-link,
   .glass-card-hover,
   .founder-card,
@@ -594,19 +712,38 @@ html {
   .contact-link-hover,
   .mobile-menu-panel,
   .hero-cta-primary,
+  .hero-cta-primary::after,
   .hero-cta-ghost,
+  .hero-cta-ghost::after,
   .hero-stat-cell,
   .footer-nav-link,
   .footer-nav-link::after {
     transition: none !important;
+  }
+  .nav-cta-button:hover::before,
+  .cta-primary:hover::after,
+  .cta-careers:hover::after,
+  .hero-cta-primary:hover::after,
+  .hero-cta-ghost:hover::after {
+    animation: none !important;
   }
   .contact-link-hover:hover,
   .founder-card:hover,
   .founder-card:hover .founder-photo,
   .about-igrix-link:hover,
   .hero-cta-primary:hover,
+  .hero-cta-primary:active,
   .hero-cta-ghost:hover,
-  .hero-stat-cell:hover {
+  .hero-cta-ghost:active,
+  .hero-stat-cell:hover,
+  .glass-card-hover:hover,
+  .nav-cta-button:hover,
+  .nav-cta-button:active,
+  .cta-primary:active,
+  .cta-secondary:hover,
+  .cta-secondary:active,
+  .cta-careers:hover,
+  .cta-careers:active {
     transform: none !important;
   }
   html {

@@ -16,14 +16,14 @@ import { Link } from "wouter";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
 
 const TIMING = {
-  micro: 0.15,
+  micro: 0.12,
   standard: 0.3,
-  reveal: 0.7,
-  revealSlow: 0.8,
-  staggerCard: 0.06,
+  reveal: 0.85,
+  revealSlow: 1.0,
+  staggerCard: 0.08,
 } as const;
 
-const EASE_REVEAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const EASE_REVEAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -41,7 +41,7 @@ function FadeInUp({
   children,
   delay = 0,
   className = "",
-  y = 20,
+  y = 28,
 }: {
   children: React.ReactNode;
   delay?: number;
@@ -50,7 +50,7 @@ function FadeInUp({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, margin: "-60px" });
+  const inView = useInView(ref, { once: false, margin: "-80px" });
   return (
     <motion.div
       ref={ref}

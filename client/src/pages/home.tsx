@@ -26,14 +26,14 @@ import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
 import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";
 
 const TIMING = {
-  micro: 0.15,
+  micro: 0.12,
   standard: 0.3,
-  reveal: 0.7,
-  revealSlow: 0.8,
-  staggerCard: 0.06,
+  reveal: 0.85,
+  revealSlow: 1.0,
+  staggerCard: 0.08,
 } as const;
 
-const EASE_REVEAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const EASE_REVEAL: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_SMOOTH: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
 
 function usePrefersReducedMotion() {
@@ -114,7 +114,7 @@ function FadeInUp({
   children,
   delay = 0,
   className = "",
-  y = 20,
+  y = 28,
 }: {
   children: React.ReactNode;
   delay?: number;
@@ -123,7 +123,7 @@ function FadeInUp({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, margin: "-60px" });
+  const inView = useInView(ref, { once: false, margin: "-80px" });
   return (
     <motion.div
       ref={ref}
@@ -153,7 +153,7 @@ function StaggeredCard({
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, margin: "-40px" });
+  const inView = useInView(ref, { once: false, margin: "-60px" });
   const [hasRevealed, setHasRevealed] = useState(false);
 
   useEffect(() => {
@@ -163,13 +163,13 @@ function StaggeredCard({
   return (
     <motion.div
       ref={ref}
-      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.97 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.97 }}
       transition={
         reducedMotion
           ? { duration: 0.01 }
           : {
-              duration: TIMING.reveal,
+              duration: TIMING.revealSlow,
               delay: inView ? index * TIMING.staggerCard : 0,
               ease: EASE_REVEAL,
             }
@@ -256,8 +256,9 @@ function HoverIconWrap({
   return (
     <motion.div
       className="icon-hover-container"
-      whileHover={{ scale: 1.08 }}
-      transition={{ duration: TIMING.micro, ease: "easeOut" }}
+      whileHover={{ scale: 1.12, rotate: 2 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ type: "spring", stiffness: 400, damping: 15 }}
       style={
         {
           "--icon-accent": accentColor,
@@ -356,7 +357,7 @@ export default function Home() {
 
   const heroDelays = reducedMotion
     ? { eyebrow: 0, h1: 0, sub: 0, ctas: 0 }
-    : { eyebrow: 0.15, h1: 0.35, sub: 0.55, ctas: 0.75 };
+    : { eyebrow: 0.2, h1: 0.45, sub: 0.65, ctas: 0.85 };
 
   return (
     <div
