@@ -306,7 +306,7 @@ export default function Home() {
         icon: Cpu,
         title: "Original Architecture",
         description:
-          "Built from first principles — not retrofitted from general-purpose models. Every layer of IGRIX is purpose-engineered for capital market dynamics, tick data, and live order flow.",
+          "Built from first principles, IGRIX is purpose-engineered at every layer for capital market dynamics, tick data precision, and live order flow performance.",
         accent: "#00F5D4",
       },
       {
@@ -646,10 +646,9 @@ export default function Home() {
               }}
               data-testid="text-hero-subheading"
             >
-              Arthaura is a foundational AI company. We don't wrap existing models
-              or adopt off-the-shelf frameworks. We research, architect, and build
-              original intelligence infrastructure — and then we deploy it in
-              products that work in the real world.
+              Arthaura architects foundational AI at its core, turning deep research
+              into powerful intelligence systems that create real-world impact and
+              sustained strategic growth.
             </motion.p>
 
             <motion.div
@@ -745,7 +744,7 @@ export default function Home() {
                 }}
                 data-testid="text-about-headline"
               >
-                We don't promise performance.{" "}
+                We deliver measurable performance{" "}
                 <span
                   style={{
                     background:
@@ -755,7 +754,7 @@ export default function Home() {
                     backgroundClip: "text",
                   }}
                 >
-                  We demonstrate it.
+                  through proven results.
                 </span>
               </h2>
             </FadeInUp>
@@ -769,9 +768,9 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  Arthaura is a foundational AI company. We build the
-                  infrastructure layer that financial institutions need to
-                  run intelligent systems in production — not in demos.
+                  Arthaura is a foundational AI company building the
+                  infrastructure layer financial institutions rely on to
+                  operate intelligent systems in live production environments.
                 </p>
                 <p
                   className="text-base lg:text-lg leading-relaxed"
@@ -780,10 +779,10 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  Every system we ship operates under live market conditions.
-                  Our benchmarks are real. Our latency numbers are production
-                  measurements. Our compliance mechanisms are
-                  cryptographically verifiable — not assertions.
+                  Every system we deliver performs under real market conditions,
+                  supported by authentic benchmarks, production-validated latency
+                  metrics, and cryptographically verifiable compliance frameworks
+                  that ensure transparency, trust, and operational integrity.
                 </p>
                 <div className="flex items-center gap-3 mt-2">
                   <a
