@@ -217,7 +217,7 @@ function ContactForm() {
           className="text-sm"
           style={{ color: "rgba(232,240,238,0.5)" }}
         >
-          Our institutional team will respond within 24 hours.
+          Our enterprise team will respond within 24 hours.
         </p>
       </motion.div>
     );
@@ -253,7 +253,7 @@ function ContactForm() {
       </div>
 
       <FormField
-        label="Institutional Email"
+        label="Enterprise Email"
         type="email"
         value={form.email}
         onChange={(v) => setForm({ ...form, email: v })}
@@ -474,7 +474,7 @@ export default function ContactPage() {
               >
                 Whether you're evaluating IGRIX for your institution or
                 exploring a bespoke infrastructure deployment, our team
-                responds to qualified institutional inquiries within 24
+                responds to qualified enterprise inquiries within 24
                 hours.
               </p>
             </FadeInUp>
@@ -543,7 +543,7 @@ export default function ContactPage() {
                 className="text-sm leading-relaxed max-w-xs"
                 style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                Sovereign AI infrastructure for institutional finance.
+                Sovereign AI infrastructure for enterprise finance.
                 Auditable. Deterministic. Built for markets that never sleep.
               </p>
               <div className="flex items-center gap-3 mt-1">

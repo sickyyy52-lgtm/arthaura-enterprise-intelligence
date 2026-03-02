@@ -573,7 +573,7 @@ export default function Home() {
                 style={{ color: "rgba(0,245,212,0.75)" }}
                 data-testid="text-hero-eyebrow"
               >
-                Foundational AI · Institutional Intelligence
+                Foundational AI · Enterprise Intelligence
               </span>
               <motion.div
                 className="h-px"
@@ -938,7 +938,7 @@ export default function Home() {
                 }}
               >
                 Three founders united by a single conviction — that sovereign AI infrastructure
-                will define the future of institutional finance.
+                will define the future of enterprise finance.
               </p>
             </FadeInUp>
           </div>
@@ -1121,7 +1121,7 @@ export default function Home() {
                 className="text-sm leading-relaxed max-w-xs"
                 style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                Sovereign AI infrastructure for institutional finance.
+                Sovereign AI infrastructure for enterprise finance.
                 Auditable. Deterministic. Built for markets that never sleep.
               </p>
               <div className="flex items-center gap-3 mt-1">

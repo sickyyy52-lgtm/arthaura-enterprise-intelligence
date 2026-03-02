@@ -593,7 +593,7 @@ export default function IgrixPage() {
                 </span>
                 <br />
                 <span style={{ color: "#E8F0EE" }}>
-                  Institutional Intelligence Platform
+                  Enterprise Intelligence Platform
                 </span>
               </h1>
             </FadeInUp>
@@ -908,7 +908,7 @@ export default function IgrixPage() {
                 className="text-sm leading-relaxed max-w-xs"
                 style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                Sovereign AI infrastructure for institutional finance.
+                Sovereign AI infrastructure for enterprise finance.
                 Auditable. Deterministic. Built for markets that never sleep.
               </p>
               <div className="flex items-center gap-3 mt-1">
