@@ -21,6 +21,7 @@ import {
   Mail,
 } from "lucide-react";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
+import arthauraLogo from "@assets/IMG_20260303_104728.jpg_1772515075143.jpeg";
 import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
 import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
 import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";
@@ -381,25 +382,13 @@ export default function Home() {
             className="flex items-center gap-3 group"
             data-testid="link-logo"
           >
-            <div
-              className="w-8 h-8 rounded-sm flex items-center justify-center"
-              style={{
-                background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
-              }}
-            >
-              <span
-                className="text-xs font-black"
-                style={{ color: "#05070D", letterSpacing: "-0.05em" }}
-              >
-                A
-              </span>
-            </div>
-            <span
-              className="text-xl font-bold tracking-tight"
-              style={{ color: "#E8F0EE", letterSpacing: "-0.03em" }}
-            >
-              ARTHAURA
-            </span>
+            <img
+              src={arthauraLogo}
+              alt="Arthaura"
+              className="h-7 w-auto object-contain"
+              style={{ filter: "brightness(1.1)" }}
+              data-testid="img-logo-nav"
+            />
           </a>
 
           <nav
@@ -1091,32 +1080,13 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-16">
             <div className="flex flex-col gap-5">
-              <div className="flex items-center gap-3 relative">
-                <div
-                  className="absolute -left-3 -top-3 w-16 h-16 pointer-events-none"
-                  style={{
-                    background: "radial-gradient(circle, rgba(0,245,212,0.06) 0%, transparent 70%)",
-                  }}
+              <div className="flex items-center gap-3">
+                <img
+                  src={arthauraLogo}
+                  alt="Arthaura"
+                  className="h-5 w-auto object-contain opacity-60"
+                  data-testid="img-logo-footer"
                 />
-                <div
-                  className="w-7 h-7 rounded-sm flex items-center justify-center relative"
-                  style={{
-                    background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
-                  }}
-                >
-                  <span
-                    className="text-[10px] font-black"
-                    style={{ color: "#05070D" }}
-                  >
-                    A
-                  </span>
-                </div>
-                <span
-                  className="text-sm font-semibold tracking-wide"
-                  style={{ color: "rgba(232,240,238,0.6)" }}
-                >
-                  ARTHAURA
-                </span>
               </div>
               <p
                 className="text-sm leading-relaxed max-w-xs"
