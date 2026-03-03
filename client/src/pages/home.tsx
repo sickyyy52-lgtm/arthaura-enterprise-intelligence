@@ -307,8 +307,8 @@ export default function Home() {
 
   useMotionValueEvent(buildScrollProgress, "change", (v) => {
     if (userClickedLayer) return;
-    if (v < 0.25) setActiveLayer(0);
-    else if (v < 0.5) setActiveLayer(1);
+    if (v < 0.45) setActiveLayer(0);
+    else if (v < 0.65) setActiveLayer(1);
     else setActiveLayer(2);
   });
 
