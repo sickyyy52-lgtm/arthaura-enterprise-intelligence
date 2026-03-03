@@ -649,10 +649,8 @@ export default function Home() {
               }}
               data-testid="text-hero-subheading"
             >
-              Arthaura is an AI and infrastructure company focused on solving the
-              fundamental gaps in artificial intelligence — from workflow integration
-              to hardware-level architecture. We build the systems that make AI
-              trustworthy, governable, and deployable at enterprise scale.
+              Arthaura builds AI infrastructure that makes intelligent systems
+              trustworthy, governable, and ready for enterprise scale.
             </motion.p>
 
             <motion.div
@@ -701,7 +699,7 @@ export default function Home() {
       {/* ABOUT */}
       <section
         id="about"
-        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
+        className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
         data-testid="section-about"
       >
         <ParallaxGlow
@@ -748,7 +746,7 @@ export default function Home() {
                 }}
                 data-testid="text-about-headline"
               >
-                AI needs infrastructure{" "}
+                Where AI Becomes{" "}
                 <span
                   style={{
                     background:
@@ -758,7 +756,7 @@ export default function Home() {
                     backgroundClip: "text",
                   }}
                 >
-                  designed to endure.
+                  Infrastructure.
                 </span>
               </h2>
             </FadeInUp>
@@ -832,38 +830,50 @@ export default function Home() {
           </div>
 
           <div
-            className="grid sm:grid-cols-2 gap-6"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
             data-testid="pillars-grid"
           >
             {pillars.map((pillar, i) => (
               <StaggeredCard key={i} index={i}>
-                <GlassCard
-                  accentColor={pillar.accent}
-                  testId={`pillar-card-${i}`}
+                <motion.div
+                  whileHover={{ y: -4, transition: { duration: 0.25 } }}
+                  className="relative rounded-xl p-4 sm:p-5 overflow-hidden group cursor-default"
+                  style={{
+                    background: "rgba(14,19,36,0.6)",
+                    border: "1px solid rgba(232,240,238,0.06)",
+                    backdropFilter: "blur(12px)",
+                  }}
+                  data-testid={`pillar-card-${i}`}
                 >
                   <div
-                    className="absolute top-0 left-0 right-0 h-px rounded-t-xl"
+                    className="absolute top-0 left-0 right-0 h-[2px]"
                     style={{
-                      background: `linear-gradient(90deg, transparent, ${pillar.accent}40, transparent)`,
+                      background: `linear-gradient(90deg, transparent, ${pillar.accent}, transparent)`,
+                      opacity: 0.5,
                     }}
                   />
-                  <HoverIconWrap accentColor={pillar.accent}>
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100"
+                    style={{
+                      background: `radial-gradient(ellipse at 50% 0%, ${pillar.accent}08, transparent 70%)`,
+                      transition: "opacity 0.4s ease",
+                    }}
+                  />
+                  <div className="relative z-10">
                     <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center mb-3"
                       style={{
                         background: `${pillar.accent}12`,
                         border: `1px solid ${pillar.accent}20`,
                       }}
                     >
                       <pillar.icon
-                        size={18}
+                        size={15}
                         style={{ color: pillar.accent }}
                       />
                     </div>
-                  </HoverIconWrap>
-                  <div>
                     <h3
-                      className="font-semibold text-base mb-3"
+                      className="font-semibold text-sm sm:text-[15px] mb-2"
                       style={{
                         color: "#E8F0EE",
                         letterSpacing: "-0.01em",
@@ -872,16 +882,16 @@ export default function Home() {
                       {pillar.title}
                     </h3>
                     <p
-                      className="text-sm leading-relaxed"
+                      className="text-xs sm:text-[13px] leading-relaxed"
                       style={{
-                        color: "rgba(232,240,238,0.48)",
-                        lineHeight: "1.7",
+                        color: "rgba(232,240,238,0.42)",
+                        lineHeight: "1.6",
                       }}
                     >
                       {pillar.description}
                     </p>
                   </div>
-                </GlassCard>
+                </motion.div>
               </StaggeredCard>
             ))}
           </div>
@@ -891,35 +901,35 @@ export default function Home() {
       {/* WHAT WE BUILD */}
       <section
         id="what-we-build"
-        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
+        className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
         data-testid="section-what-we-build"
         style={{
           background: "linear-gradient(180deg, #05070D 0%, #0B0F1C 50%, #05070D 100%)",
         }}
       >
-        <ParallaxGlow color="#00D9FF" size={600} x="80%" y="20%" opacity={0.05} speed={0.25} />
-        <ParallaxGlow color="#7B61FF" size={500} x="10%" y="70%" opacity={0.06} speed={0.3} />
+        <ParallaxGlow color="#00D9FF" size={500} x="80%" y="20%" opacity={0.04} speed={0.25} />
+        <ParallaxGlow color="#7B61FF" size={400} x="10%" y="70%" opacity={0.05} speed={0.3} />
 
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-20">
+          <div className="text-center mb-10 sm:mb-14">
             <FadeInUp>
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="h-px w-10" style={{ background: "#00D9FF" }} />
+              <div className="flex items-center justify-center gap-3 mb-5">
+                <div className="h-px w-8" style={{ background: "#00D9FF" }} />
                 <span
                   className="text-xs font-semibold tracking-[0.22em] uppercase"
                   style={{ color: "#00D9FF" }}
                 >
                   What We Build
                 </span>
-                <div className="h-px w-10" style={{ background: "#00D9FF" }} />
+                <div className="h-px w-8" style={{ background: "#00D9FF" }} />
               </div>
             </FadeInUp>
 
             <FadeInUp delay={0.1}>
               <h2
-                className="font-bold tracking-tight mb-6"
+                className="font-bold tracking-tight mb-4"
                 style={{
-                  fontSize: "clamp(32px, 4vw, 52px)",
+                  fontSize: "clamp(28px, 3.5vw, 44px)",
                   letterSpacing: "-0.03em",
                   color: "#E8F0EE",
                 }}
@@ -938,119 +948,101 @@ export default function Home() {
                 </span>
               </h2>
             </FadeInUp>
-
-            <FadeInUp delay={0.2}>
-              <p
-                className="text-base sm:text-lg max-w-2xl mx-auto"
-                style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
-              >
-                Arthaura builds the structural foundation required for AI to
-                operate at enterprise and institutional scale.
-              </p>
-            </FadeInUp>
           </div>
 
-          <div className="flex flex-col gap-8 sm:gap-10 max-w-[960px] mx-auto">
+          <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
             {[
               {
                 icon: Building2,
                 layer: "Layer I",
-                title: "Enterprise AI Governance Infrastructure",
+                title: "Enterprise AI Governance",
                 accent: "#00F5D4",
-                body: "AI inside enterprise environments demands control, traceability, and regulatory alignment. Arthaura builds the governance layer that sits above the model — orchestrating multi-agent workflows, enforcing behavioral constraints, maintaining complete audit trails, and enabling defensible AI deployment across regulated sectors.",
-                status: "Validated in BFSI financial systems.",
-                statusSub: "Healthcare and additional sectors under expansion.",
+                body: "The governance layer above the model — orchestrating workflows, enforcing constraints, and maintaining audit trails across regulated sectors.",
+                status: "Validated in BFSI",
               },
               {
                 icon: Server,
                 layer: "Layer II",
                 title: "IgriX OS",
                 accent: "#00D9FF",
-                body: "IgriX is Arthaura's AI Operating System. A controlled execution environment for building, testing, and deploying institutional-grade AI systems. It integrates orchestration, deployment infrastructure, governance tooling, and audit architecture into a unified platform layer.",
-                status: "Every Arthaura system runs on IgriX.",
-                statusSub: "Status: Active development.",
+                body: "Arthaura's AI Operating System. A controlled execution environment integrating orchestration, governance, and deployment infrastructure.",
+                status: "Active development",
               },
               {
                 icon: Microscope,
                 layer: "Layer III",
                 title: "Foundational Research",
                 accent: "#7B61FF",
-                body: "Arthaura is a research-led company. Our work spans AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. We hold three proprietary research directions that shape how intelligent systems are evaluated, optimized, and deployed.",
-                status: "This research informs every system we build.",
-                statusSub: "It is original. Strategic. Foundational.",
+                body: "AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. Three proprietary research directions.",
+                status: "Original. Strategic.",
               },
             ].map((layer, i) => (
               <StaggeredCard key={i} index={i}>
-                <div
-                  className="relative rounded-2xl p-6 sm:p-8 lg:p-10 overflow-hidden group hover-elevate glass-card-hover"
+                <motion.div
+                  whileHover={{ y: -6, transition: { duration: 0.3, ease: "easeOut" } }}
+                  className="relative rounded-xl h-full overflow-hidden group cursor-default"
                   style={{
-                    background: "linear-gradient(135deg, rgba(14,19,36,0.95), rgba(11,15,28,0.95))",
+                    background: "rgba(14,19,36,0.7)",
                     border: "1px solid rgba(232,240,238,0.06)",
-                    ["--card-accent" as string]: layer.accent,
+                    backdropFilter: "blur(12px)",
                   }}
                   data-testid={`build-layer-${i}`}
                 >
                   <div
-                    className="absolute top-0 left-0 right-0 h-px"
+                    className="absolute top-0 left-0 right-0 h-[2px]"
                     style={{
-                      background: `linear-gradient(90deg, transparent, ${layer.accent}50, transparent)`,
+                      background: `linear-gradient(90deg, transparent 10%, ${layer.accent} 50%, transparent 90%)`,
+                      opacity: 0.6,
                     }}
                   />
-                  <div className="flex flex-col sm:flex-row gap-5 sm:gap-8">
-                    <div className="flex-shrink-0">
-                      <HoverIconWrap accentColor={layer.accent}>
-                        <div
-                          className="w-12 h-12 rounded-xl flex items-center justify-center"
-                          style={{
-                            background: `${layer.accent}10`,
-                            border: `1px solid ${layer.accent}25`,
-                          }}
-                        >
-                          <layer.icon size={22} style={{ color: layer.accent }} />
-                        </div>
-                      </HoverIconWrap>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="text-[10px] font-bold tracking-[0.25em] uppercase"
-                          style={{ color: layer.accent, opacity: 0.8 }}
-                          data-testid={`text-layer-label-${i}`}
-                        >
-                          {layer.layer}
-                        </span>
-                      </div>
-                      <h3
-                        className="font-bold text-lg sm:text-xl mb-4 tracking-tight"
-                        style={{ color: "#E8F0EE", letterSpacing: "-0.02em" }}
-                        data-testid={`text-layer-title-${i}`}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100"
+                    style={{
+                      background: `radial-gradient(ellipse at 50% 0%, ${layer.accent}0A, transparent 70%)`,
+                      transition: "opacity 0.5s ease",
+                    }}
+                  />
+                  <div className="relative z-10 p-5 sm:p-6 flex flex-col h-full">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div
+                        className="w-9 h-9 rounded-lg flex items-center justify-center"
+                        style={{
+                          background: `${layer.accent}12`,
+                          border: `1px solid ${layer.accent}22`,
+                        }}
                       >
-                        {layer.title}
-                      </h3>
-                      <p
-                        className="text-sm sm:text-base leading-relaxed mb-5"
-                        style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
-                      >
-                        {layer.body}
-                      </p>
-                      <div className="flex flex-col gap-1">
-                        <span
-                          className="text-sm font-semibold"
-                          style={{ color: layer.accent }}
-                          data-testid={`text-layer-status-${i}`}
-                        >
-                          {layer.status}
-                        </span>
-                        <span
-                          className="text-xs"
-                          style={{ color: "rgba(232,240,238,0.35)" }}
-                        >
-                          {layer.statusSub}
-                        </span>
+                        <layer.icon size={16} style={{ color: layer.accent }} />
                       </div>
+                      <span
+                        className="text-[10px] font-bold tracking-[0.2em] uppercase"
+                        style={{ color: layer.accent, opacity: 0.7 }}
+                        data-testid={`text-layer-label-${i}`}
+                      >
+                        {layer.layer}
+                      </span>
                     </div>
+                    <h3
+                      className="font-bold text-[15px] sm:text-base mb-3 tracking-tight"
+                      style={{ color: "#E8F0EE", letterSpacing: "-0.01em" }}
+                      data-testid={`text-layer-title-${i}`}
+                    >
+                      {layer.title}
+                    </h3>
+                    <p
+                      className="text-xs sm:text-[13px] leading-relaxed mb-4 flex-1"
+                      style={{ color: "rgba(232,240,238,0.45)", lineHeight: "1.7" }}
+                    >
+                      {layer.body}
+                    </p>
+                    <span
+                      className="text-xs font-semibold"
+                      style={{ color: layer.accent }}
+                      data-testid={`text-layer-status-${i}`}
+                    >
+                      {layer.status}
+                    </span>
                   </div>
-                </div>
+                </motion.div>
               </StaggeredCard>
             ))}
           </div>
@@ -1060,7 +1052,7 @@ export default function Home() {
       {/* RESEARCH */}
       <section
         id="research"
-        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
+        className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
         data-testid="section-research"
       >
         <ParallaxGlow color="#9D4EDD" size={600} x="70%" y="30%" opacity={0.06} speed={0.2} />
@@ -1113,12 +1105,9 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  Arthaura approaches AI as a scientific discipline — grounded
-                  in rigor, experimentation, and first-principles thinking. Our
-                  research operates at the frontier of AI model optimisation and
-                  performance benchmarking, focusing on the factors that determine
-                  how intelligent systems perform, scale, and remain trustworthy
-                  in real-world environments.
+                  Arthaura treats AI as a scientific discipline, focused on model
+                  optimisation and performance benchmarking to ensure intelligent
+                  systems perform and scale reliably.
                 </p>
                 <p
                   className="text-base lg:text-lg leading-relaxed"
@@ -1127,22 +1116,9 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  We hold three proprietary research directions in AI model
-                  optimisation and benchmarking. These initiatives guide every
-                  product decision we make and represent a foundation of original
-                  thinking developed through sustained, focused research.
-                </p>
-                <p
-                  className="text-base lg:text-lg leading-relaxed"
-                  style={{
-                    color: "rgba(232,240,238,0.4)",
-                    lineHeight: "1.75",
-                  }}
-                >
-                  Our work spans the full stack — from enterprise application
-                  behaviour to the hardware-level dynamics that govern how AI
-                  systems execute and scale. That range is intentional. Advancing
-                  AI requires depth at every layer.
+                  Our three proprietary research directions guide every product
+                  we build, spanning from enterprise applications to
+                  hardware-level execution.
                 </p>
               </div>
             </FadeInUp>
