@@ -5,6 +5,7 @@ import {
   useScroll,
   useTransform,
   useMotionValue,
+  useMotionValueEvent,
   useSpring,
   AnimatePresence,
 } from "framer-motion";
@@ -284,7 +285,9 @@ export default function Home() {
   const reducedMotion = usePrefersReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeLayer, setActiveLayer] = useState(0);
+  const [userClickedLayer, setUserClickedLayer] = useState(false);
   const heroRef = useRef(null);
+  const buildSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -295,6 +298,25 @@ export default function Home() {
     [0, 1],
     reducedMotion ? [0, 0] : [0, 80]
   );
+
+  const { scrollYProgress: buildScrollProgress } = useScroll({
+    target: buildSectionRef,
+    offset: ["start end", "end start"],
+    layoutEffect: false,
+  });
+
+  useMotionValueEvent(buildScrollProgress, "change", (v) => {
+    if (userClickedLayer) return;
+    if (v < 0.25) setActiveLayer(0);
+    else if (v < 0.5) setActiveLayer(1);
+    else setActiveLayer(2);
+  });
+
+  useEffect(() => {
+    if (!userClickedLayer) return;
+    const timer = setTimeout(() => setUserClickedLayer(false), 1500);
+    return () => clearTimeout(timer);
+  }, [userClickedLayer]);
 
   useSmoothAnchor(reducedMotion);
 
@@ -902,8 +924,9 @@ export default function Home() {
 
       {/* WHAT WE BUILD */}
       <section
+        ref={buildSectionRef}
         id="what-we-build"
-        className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
+        className="relative py-16 sm:py-24 lg:py-32 overflow-hidden"
         data-testid="section-what-we-build"
         style={{
           background: "linear-gradient(180deg, #05070D 0%, #0B0F1C 50%, #05070D 100%)",
@@ -1001,7 +1024,7 @@ export default function Home() {
                         return (
                           <motion.div
                             key={i}
-                            onClick={() => setActiveLayer(i)}
+                            onClick={() => { setUserClickedLayer(true); setActiveLayer(i); }}
                             animate={{
                               y: activeY,
                               scale,
