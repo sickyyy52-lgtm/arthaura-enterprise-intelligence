@@ -6,6 +6,7 @@ import {
   useTransform,
   useMotionValue,
   useSpring,
+  AnimatePresence,
 } from "framer-motion";
 import {
   Shield,
@@ -282,6 +283,7 @@ export default function Home() {
   const scrolled = useScrolled();
   const reducedMotion = usePrefersReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeLayer, setActiveLayer] = useState(0);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -837,7 +839,7 @@ export default function Home() {
               <StaggeredCard key={i} index={i}>
                 <motion.div
                   whileHover={{ y: -4, transition: { duration: 0.25 } }}
-                  className="relative rounded-xl p-4 sm:p-5 overflow-hidden group cursor-default"
+                  className="relative rounded-xl p-4 sm:p-5 h-full overflow-hidden group cursor-default"
                   style={{
                     background: "rgba(14,19,36,0.6)",
                     border: "1px solid rgba(232,240,238,0.06)",
@@ -859,7 +861,7 @@ export default function Home() {
                       transition: "opacity 0.4s ease",
                     }}
                   />
-                  <div className="relative z-10">
+                  <div className="relative z-10 flex flex-col h-full">
                     <div
                       className="w-8 h-8 rounded-lg flex items-center justify-center mb-3"
                       style={{
@@ -882,7 +884,7 @@ export default function Home() {
                       {pillar.title}
                     </h3>
                     <p
-                      className="text-xs sm:text-[13px] leading-relaxed"
+                      className="text-xs sm:text-[13px] leading-relaxed flex-1"
                       style={{
                         color: "rgba(232,240,238,0.42)",
                         lineHeight: "1.6",
@@ -950,102 +952,165 @@ export default function Home() {
             </FadeInUp>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
-            {[
-              {
-                icon: Building2,
-                layer: "Layer I",
-                title: "Enterprise AI Governance",
-                accent: "#00F5D4",
-                body: "The governance layer above the model — orchestrating workflows, enforcing constraints, and maintaining audit trails across regulated sectors.",
-                status: "Validated in BFSI",
-              },
-              {
-                icon: Server,
-                layer: "Layer II",
-                title: "IgriX OS",
-                accent: "#00D9FF",
-                body: "Arthaura's AI Operating System. A controlled execution environment integrating orchestration, governance, and deployment infrastructure.",
-                status: "Active development",
-              },
-              {
-                icon: Microscope,
-                layer: "Layer III",
-                title: "Foundational Research",
-                accent: "#7B61FF",
-                body: "AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. Three proprietary research directions.",
-                status: "Original. Strategic.",
-              },
-            ].map((layer, i) => (
-              <StaggeredCard key={i} index={i}>
-                <motion.div
-                  whileHover={{ y: -6, transition: { duration: 0.3, ease: "easeOut" } }}
-                  className="relative rounded-xl h-full overflow-hidden group cursor-default"
-                  style={{
-                    background: "rgba(14,19,36,0.7)",
-                    border: "1px solid rgba(232,240,238,0.06)",
-                    backdropFilter: "blur(12px)",
-                  }}
-                  data-testid={`build-layer-${i}`}
-                >
-                  <div
-                    className="absolute top-0 left-0 right-0 h-[2px]"
-                    style={{
-                      background: `linear-gradient(90deg, transparent 10%, ${layer.accent} 50%, transparent 90%)`,
-                      opacity: 0.6,
-                    }}
-                  />
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100"
-                    style={{
-                      background: `radial-gradient(ellipse at 50% 0%, ${layer.accent}0A, transparent 70%)`,
-                      transition: "opacity 0.5s ease",
-                    }}
-                  />
-                  <div className="relative z-10 p-5 sm:p-6 flex flex-col h-full">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div
-                        className="w-9 h-9 rounded-lg flex items-center justify-center"
-                        style={{
-                          background: `${layer.accent}12`,
-                          border: `1px solid ${layer.accent}22`,
-                        }}
-                      >
-                        <layer.icon size={16} style={{ color: layer.accent }} />
-                      </div>
-                      <span
-                        className="text-[10px] font-bold tracking-[0.2em] uppercase"
-                        style={{ color: layer.accent, opacity: 0.7 }}
-                        data-testid={`text-layer-label-${i}`}
-                      >
-                        {layer.layer}
-                      </span>
-                    </div>
-                    <h3
-                      className="font-bold text-[15px] sm:text-base mb-3 tracking-tight"
-                      style={{ color: "#E8F0EE", letterSpacing: "-0.01em" }}
-                      data-testid={`text-layer-title-${i}`}
-                    >
-                      {layer.title}
-                    </h3>
-                    <p
-                      className="text-xs sm:text-[13px] leading-relaxed mb-4 flex-1"
-                      style={{ color: "rgba(232,240,238,0.45)", lineHeight: "1.7" }}
-                    >
-                      {layer.body}
-                    </p>
-                    <span
-                      className="text-xs font-semibold"
-                      style={{ color: layer.accent }}
-                      data-testid={`text-layer-status-${i}`}
-                    >
-                      {layer.status}
-                    </span>
+          <FadeInUp delay={0.15}>
+            {(() => {
+              const layers = [
+                {
+                  icon: Building2,
+                  layer: "Layer I",
+                  title: "Enterprise AI Governance",
+                  accent: "#00F5D4",
+                  body: "The governance layer above the model — orchestrating workflows, enforcing constraints, and maintaining audit trails across regulated sectors.",
+                  status: "Validated in BFSI",
+                },
+                {
+                  icon: Server,
+                  layer: "Layer II",
+                  title: "IgriX OS",
+                  accent: "#00D9FF",
+                  body: "Arthaura's AI Operating System. A controlled execution environment integrating orchestration, governance, and deployment infrastructure.",
+                  status: "Active development",
+                },
+                {
+                  icon: Microscope,
+                  layer: "Layer III",
+                  title: "Foundational Research",
+                  accent: "#7B61FF",
+                  body: "AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. Three proprietary research directions.",
+                  status: "Original. Strategic.",
+                },
+              ];
+              const active = layers[activeLayer];
+              return (
+                <div className="max-w-[800px] mx-auto">
+                  <div className="flex gap-2 sm:gap-3 mb-0" data-testid="layer-tabs">
+                    {layers.map((layer, i) => {
+                      const isActive = activeLayer === i;
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => setActiveLayer(i)}
+                          className="relative flex-1 py-3 sm:py-4 rounded-t-xl text-center cursor-pointer"
+                          style={{
+                            background: isActive
+                              ? "rgba(14,19,36,0.9)"
+                              : "rgba(14,19,36,0.35)",
+                            border: isActive
+                              ? `1px solid ${layer.accent}30`
+                              : "1px solid rgba(232,240,238,0.04)",
+                            borderBottom: isActive ? "none" : "1px solid rgba(232,240,238,0.04)",
+                            transition: "all 0.35s ease",
+                          }}
+                          data-testid={`layer-tab-${i}`}
+                        >
+                          <div
+                            className="absolute top-0 left-0 right-0 h-[2px] rounded-t-xl"
+                            style={{
+                              background: isActive
+                                ? `linear-gradient(90deg, transparent, ${layer.accent}, transparent)`
+                                : "transparent",
+                              opacity: isActive ? 0.8 : 0,
+                              transition: "opacity 0.35s ease",
+                            }}
+                          />
+                          <div className="flex items-center justify-center gap-2">
+                            <layer.icon
+                              size={14}
+                              style={{
+                                color: isActive ? layer.accent : "rgba(232,240,238,0.3)",
+                                transition: "color 0.3s ease",
+                              }}
+                            />
+                            <span
+                              className="text-xs sm:text-sm font-semibold tracking-wide"
+                              style={{
+                                color: isActive ? layer.accent : "rgba(232,240,238,0.35)",
+                                transition: "color 0.3s ease",
+                              }}
+                            >
+                              {layer.layer}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
-                </motion.div>
-              </StaggeredCard>
-            ))}
-          </div>
+
+                  <div
+                    className="relative rounded-b-xl rounded-tr-none overflow-hidden"
+                    style={{
+                      background: "rgba(14,19,36,0.9)",
+                      border: `1px solid ${active.accent}30`,
+                      borderTop: "none",
+                    }}
+                  >
+                    <div
+                      className="absolute bottom-0 left-0 right-0 h-px"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${active.accent}40, transparent)`,
+                      }}
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `radial-gradient(ellipse at 50% 0%, ${active.accent}08, transparent 60%)`,
+                      }}
+                    />
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeLayer}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        className="relative z-10 p-6 sm:p-8 lg:p-10"
+                        data-testid={`build-layer-${activeLayer}`}
+                      >
+                        <div className="flex items-center gap-3 mb-4">
+                          <div
+                            className="w-10 h-10 rounded-lg flex items-center justify-center"
+                            style={{
+                              background: `${active.accent}12`,
+                              border: `1px solid ${active.accent}25`,
+                            }}
+                          >
+                            <active.icon size={18} style={{ color: active.accent }} />
+                          </div>
+                          <span
+                            className="text-[10px] font-bold tracking-[0.25em] uppercase"
+                            style={{ color: active.accent, opacity: 0.7 }}
+                            data-testid={`text-layer-label-${activeLayer}`}
+                          >
+                            {active.layer}
+                          </span>
+                        </div>
+                        <h3
+                          className="font-bold text-lg sm:text-xl mb-4 tracking-tight"
+                          style={{ color: "#E8F0EE", letterSpacing: "-0.02em" }}
+                          data-testid={`text-layer-title-${activeLayer}`}
+                        >
+                          {active.title}
+                        </h3>
+                        <p
+                          className="text-sm sm:text-base leading-relaxed mb-5"
+                          style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
+                        >
+                          {active.body}
+                        </p>
+                        <span
+                          className="text-sm font-semibold"
+                          style={{ color: active.accent }}
+                          data-testid={`text-layer-status-${activeLayer}`}
+                        >
+                          {active.status}
+                        </span>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              );
+            })()}
+          </FadeInUp>
         </div>
       </section>
 
