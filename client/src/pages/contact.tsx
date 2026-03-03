@@ -505,7 +505,7 @@ export default function ContactPage() {
                 <img
                   src={arthauraLogo}
                   alt="Arthaura"
-                  className="h-7 w-auto object-contain opacity-60"
+                  className="h-10 w-auto object-contain opacity-60"
                   data-testid="img-logo-footer"
                 />
               </div>
