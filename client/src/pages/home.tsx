@@ -1092,7 +1092,7 @@ export default function Home() {
                 className="text-sm leading-relaxed max-w-xs"
                 style={{ color: "rgba(232,240,238,0.3)", lineHeight: "1.7" }}
               >
-                Sovereign AI infrastructure for enterprise finance.
+                AI infrastructure for enterprise finance.
                 Auditable. Deterministic. Built for markets that never sleep.
               </p>
               <div className="flex items-center gap-3 mt-1">
