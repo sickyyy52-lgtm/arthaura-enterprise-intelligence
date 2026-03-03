@@ -11,6 +11,8 @@ import {
   ArrowRight,
   ArrowLeft,
   Mail,
+  Menu,
+  X,
 } from "lucide-react";
 import { Link } from "wouter";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
@@ -148,7 +150,7 @@ function FormField({
         onChange={(e) => onChange(e.target.value)}
         required
         placeholder={placeholder}
-        className="form-input-field rounded-md px-4 py-3 text-sm outline-none"
+        className="form-input-field w-full rounded-md px-4 py-3 text-sm outline-none"
         style={{
           background: "rgba(232,240,238,0.04)",
           border: "1px solid rgba(232,240,238,0.1)",
@@ -227,7 +229,7 @@ function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl p-8 lg:p-10 flex flex-col gap-4 text-left"
+      className="rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col gap-4 text-left"
       style={{
         background: "rgba(14,19,36,0.9)",
         border: "1px solid rgba(232,240,238,0.06)",
@@ -275,7 +277,7 @@ function ContactForm() {
           required
           placeholder="Describe your infrastructure requirements or inquiry..."
           rows={4}
-          className="form-input-field rounded-md px-4 py-3 text-sm outline-none resize-none"
+          className="form-input-field w-full rounded-md px-4 py-3 text-sm outline-none resize-none"
           style={{
             background: "rgba(232,240,238,0.04)",
             border: "1px solid rgba(232,240,238,0.1)",
@@ -322,6 +324,7 @@ function ContactForm() {
 
 export default function ContactPage() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -381,6 +384,50 @@ export default function ContactPage() {
               Get In Touch
             </a>
           </nav>
+
+          <button
+            className="md:hidden p-2 rounded-md"
+            style={{ color: "#E8F0EE" }}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        <div
+          className={`md:hidden overflow-hidden mobile-menu-panel ${mobileOpen ? "mobile-menu-open" : "mobile-menu-closed"}`}
+          style={{
+            background: "rgba(5,7,13,0.98)",
+            borderTop: "1px solid rgba(0,245,212,0.08)",
+          }}
+        >
+          <div className="px-6 pb-6 pt-2 flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm font-medium py-2"
+                style={{ color: "rgba(232,240,238,0.7)" }}
+                onClick={() => setMobileOpen(false)}
+                data-testid={`link-mobile-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="/contact"
+              className="text-sm font-semibold px-5 py-2.5 rounded-md text-center mt-2"
+              style={{
+                background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
+                color: "#05070D",
+              }}
+              onClick={() => setMobileOpen(false)}
+              data-testid="button-mobile-contact"
+            >
+              Get In Touch
+            </a>
+          </div>
         </div>
       </header>
 
@@ -476,7 +523,7 @@ export default function ContactPage() {
       </section>
 
       <footer
-        className="relative pt-20 pb-12 overflow-hidden"
+        className="relative pt-14 sm:pt-20 pb-10 sm:pb-12 overflow-hidden"
         style={{
           background: "linear-gradient(180deg, #05070D 0%, #030508 100%)",
         }}

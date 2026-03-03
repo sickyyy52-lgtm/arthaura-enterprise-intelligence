@@ -541,7 +541,7 @@ export default function Home() {
                       ease: EASE_REVEAL,
                     }
               }
-              className="flex items-center justify-center gap-3 mb-10"
+              className="flex items-center justify-center gap-3 mb-6 sm:mb-10"
             >
               <motion.div
                 className="h-px"
@@ -628,7 +628,7 @@ export default function Home() {
                       ease: "easeOut",
                     }
               }
-              className="text-lg lg:text-xl mx-auto mb-14 leading-relaxed"
+              className="text-base sm:text-lg lg:text-xl mx-auto mb-10 sm:mb-14 leading-relaxed px-2 sm:px-0"
               style={{
                 color: "rgba(232,240,238,0.55)",
                 lineHeight: "1.75",
@@ -659,7 +659,7 @@ export default function Home() {
             >
               <a
                 href="/igrix"
-                className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
+                className="hero-cta-primary inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-sm"
                 data-testid="button-hero-igrix"
               >
                 Explore Arthaura
@@ -667,7 +667,7 @@ export default function Home() {
               </a>
               <a
                 href="/contact"
-                className="hero-cta-ghost inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold text-sm"
+                className="hero-cta-ghost inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-sm"
                 data-testid="button-hero-contact"
               >
                 Get In Touch
@@ -687,7 +687,7 @@ export default function Home() {
       {/* ABOUT */}
       <section
         id="about"
-        className="relative py-20 lg:py-28 overflow-hidden"
+        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
         data-testid="section-about"
       >
         <ParallaxGlow
@@ -723,7 +723,7 @@ export default function Home() {
             </div>
           </FadeInUp>
 
-          <div className="lg:grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20">
+          <div className="lg:grid lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24 mb-12 sm:mb-20">
             <FadeInUp delay={0.1}>
               <h2
                 className="font-bold leading-tight tracking-tight mb-6"
@@ -848,7 +848,7 @@ export default function Home() {
       {/* TEAM */}
       <section
         id="team"
-        className="relative py-20 lg:py-28 overflow-hidden"
+        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
         data-testid="section-team"
         style={{
           background:
@@ -873,7 +873,7 @@ export default function Home() {
         />
 
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="text-center mb-20">
+          <div className="text-center mb-12 sm:mb-20">
             <FadeInUp>
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div
@@ -934,7 +934,7 @@ export default function Home() {
           </div>
 
           <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-[1000px] mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7 max-w-[1000px] mx-auto"
             data-testid="team-grid"
           >
             {founders.map((founder, i) => (
@@ -1006,7 +1006,7 @@ export default function Home() {
 
           <FadeInUp delay={0.3}>
             <div
-              className="mt-16 rounded-2xl p-10 lg:p-14 text-center relative overflow-hidden"
+              className="mt-12 sm:mt-16 rounded-2xl p-6 sm:p-10 lg:p-14 text-center relative overflow-hidden"
               style={{
                 background:
                   "linear-gradient(135deg, rgba(123,97,255,0.08), rgba(157,78,221,0.06))",
@@ -1055,7 +1055,7 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer
-        className="relative pt-20 pb-12 overflow-hidden"
+        className="relative pt-14 sm:pt-20 pb-10 sm:pb-12 overflow-hidden"
         style={{
           background: "linear-gradient(180deg, #05070D 0%, #030508 100%)",
         }}

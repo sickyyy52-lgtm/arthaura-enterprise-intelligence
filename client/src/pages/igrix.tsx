@@ -21,6 +21,8 @@ import {
   Clock,
   Activity,
   Shield,
+  Menu,
+  X,
 } from "lucide-react";
 import { Link } from "wouter";
 import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
@@ -446,6 +448,7 @@ function PerfStatCell({
 
 export default function IgrixPage() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (window.location.hash) {
@@ -512,6 +515,50 @@ export default function IgrixPage() {
               Get In Touch
             </a>
           </nav>
+
+          <button
+            className="md:hidden p-2 rounded-md"
+            style={{ color: "#E8F0EE" }}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        <div
+          className={`md:hidden overflow-hidden mobile-menu-panel ${mobileOpen ? "mobile-menu-open" : "mobile-menu-closed"}`}
+          style={{
+            background: "rgba(5,7,13,0.98)",
+            borderTop: "1px solid rgba(0,245,212,0.08)",
+          }}
+        >
+          <div className="px-6 pb-6 pt-2 flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm font-medium py-2"
+                style={{ color: "rgba(232,240,238,0.7)" }}
+                onClick={() => setMobileOpen(false)}
+                data-testid={`link-mobile-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="/contact"
+              className="text-sm font-semibold px-5 py-2.5 rounded-md text-center mt-2"
+              style={{
+                background: "linear-gradient(135deg, #00F5D4, #00D9FF)",
+                color: "#05070D",
+              }}
+              onClick={() => setMobileOpen(false)}
+              data-testid="button-mobile-contact"
+            >
+              Get In Touch
+            </a>
+          </div>
         </div>
       </header>
 
@@ -634,7 +681,7 @@ export default function IgrixPage() {
 
           <FadeInUp delay={0.3}>
             <div
-              className="mt-16 rounded-2xl p-10 lg:p-14 relative overflow-hidden"
+              className="mt-12 sm:mt-16 rounded-2xl p-6 sm:p-10 lg:p-14 relative overflow-hidden"
               style={{
                 background: "linear-gradient(135deg, rgba(14,19,36,0.98), rgba(11,15,28,0.98))",
                 border: "1px solid rgba(0,245,212,0.1)",
@@ -714,14 +761,14 @@ export default function IgrixPage() {
 
       <section
         id="performance"
-        className="relative py-20 lg:py-28 overflow-hidden"
+        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
         data-testid="section-performance"
       >
         <ParallaxGlow color="#00F5D4" size={500} x="10%" y="30%" opacity={0.06} speed={0.3} />
         <ParallaxGlow color="#9D4EDD" size={400} x="90%" y="70%" opacity={0.07} speed={0.2} />
 
         <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 gap-20 items-start">
+          <div className="lg:grid lg:grid-cols-2 gap-12 sm:gap-20 items-start">
             <div>
               <FadeInUp>
                 <div className="flex items-center gap-3 mb-6">
@@ -784,7 +831,7 @@ export default function IgrixPage() {
               </FadeInUp>
             </div>
 
-            <div className="flex flex-col gap-5" data-testid="performance-metrics">
+            <div className="flex flex-col gap-5 mt-10 lg:mt-0" data-testid="performance-metrics">
               {performanceMetrics.map((metric, i) => (
                 <StaggeredCard key={i} index={i}>
                   <div
@@ -820,7 +867,7 @@ export default function IgrixPage() {
 
           <FadeInUp delay={0.2}>
             <div
-              className="mt-24 rounded-2xl p-8 lg:p-12 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden"
+              className="mt-16 sm:mt-24 rounded-2xl p-6 sm:p-8 lg:p-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden"
               style={{
                 background: "rgba(0,245,212,0.06)",
                 border: "1px solid rgba(0,245,212,0.1)",
@@ -841,7 +888,7 @@ export default function IgrixPage() {
       </section>
 
       <footer
-        className="relative pt-20 pb-12 overflow-hidden"
+        className="relative pt-14 sm:pt-20 pb-10 sm:pb-12 overflow-hidden"
         style={{
           background: "linear-gradient(180deg, #05070D 0%, #030508 100%)",
         }}
