@@ -19,6 +19,12 @@ import {
   Menu,
   X,
   Mail,
+  Layers,
+  FlaskConical,
+  CheckCircle2,
+  Building2,
+  Server,
+  Microscope,
 } from "lucide-react";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
 import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
@@ -305,25 +311,32 @@ export default function Home() {
   const pillars = useMemo(
     () => [
       {
-        icon: Cpu,
-        title: "Original Architecture",
+        icon: Layers,
+        title: "Full-Stack Thinking",
         description:
-          "Built from first principles, IGRIX is purpose-engineered at every layer for capital market dynamics, tick data precision, and live order flow performance.",
+          "We don't solve one layer of the AI problem. We think from the application layer down to the hardware substrate — because the gaps in AI exist at every level and a partial solution is no solution at all.",
         accent: "#00F5D4",
       },
       {
-        icon: FileCheck,
-        title: "Compliance by Design",
+        icon: Shield,
+        title: "Governance by Architecture",
         description:
-          "SEBI & ADGM native cryptographic audit trails woven into every inference path. Regulatory compliance is not a layer — it is the foundation.",
+          "Compliance, auditability, and control are not features we add to our systems. They are the structure our systems are built on. Every product Arthaura ships is designed for the most demanding regulatory environments on earth.",
         accent: "#7B61FF",
       },
       {
-        icon: Shield,
-        title: "Resilience Under Pressure",
+        icon: FlaskConical,
+        title: "Research-Led",
         description:
-          "Automatic recovery with sub-millisecond failover. Arthaura systems are designed for the conditions where most infrastructure fails — and demonstrates 100% pipeline uptime under live market stress.",
+          "Our products are expressions of original research — not adoptions of existing frameworks. We hold proprietary research across AI model optimisation and benchmarking that informs every system we deploy.",
         accent: "#00D9FF",
+      },
+      {
+        icon: CheckCircle2,
+        title: "Validation Before Claims",
+        description:
+          "We operate in selected verticals with ongoing real-world validation before we scale. One claim backed by live deployment is worth more than ten backed by slides.",
+        accent: "#9D4EDD",
       },
     ],
     []
@@ -636,9 +649,10 @@ export default function Home() {
               }}
               data-testid="text-hero-subheading"
             >
-              Arthaura architects foundational AI at its core, turning deep research
-              into powerful intelligence systems that create real-world impact and
-              sustained strategic growth.
+              Arthaura is an AI and infrastructure company focused on solving the
+              fundamental gaps in artificial intelligence — from workflow integration
+              to hardware-level architecture. We build the systems that make AI
+              trustworthy, governable, and deployable at enterprise scale.
             </motion.p>
 
             <motion.div
@@ -734,7 +748,7 @@ export default function Home() {
                 }}
                 data-testid="text-about-headline"
               >
-                We deliver measurable performance{" "}
+                AI needs infrastructure{" "}
                 <span
                   style={{
                     background:
@@ -744,7 +758,7 @@ export default function Home() {
                     backgroundClip: "text",
                   }}
                 >
-                  through proven results.
+                  designed to endure.
                 </span>
               </h2>
             </FadeInUp>
@@ -758,9 +772,19 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  Arthaura is a foundational AI company building the
-                  infrastructure layer financial institutions rely on to
-                  operate intelligent systems in live production environments.
+                  Artificial intelligence is moving faster than the systems built
+                  to govern and deploy it responsibly. Enterprises want AI in their
+                  workflows — but the infrastructure to implement it safely,
+                  traceably, and at scale remains fragmented.
+                </p>
+                <p
+                  className="text-base lg:text-lg leading-relaxed font-semibold"
+                  style={{
+                    color: "#00F5D4",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  Arthaura exists to close that gap.
                 </p>
                 <p
                   className="text-base lg:text-lg leading-relaxed"
@@ -769,10 +793,29 @@ export default function Home() {
                     lineHeight: "1.75",
                   }}
                 >
-                  Every system we deliver performs under real market conditions,
-                  supported by authentic benchmarks, production-validated latency
-                  metrics, and cryptographically verifiable compliance frameworks
-                  that ensure transparency, trust, and operational integrity.
+                  We build across the full stack — from enterprise integration and
+                  governance layers to AI operating systems and foundational model
+                  and hardware research. Every product, every vertical, every
+                  research initiative is driven by a single principle:
+                </p>
+                <p
+                  className="text-base lg:text-lg leading-relaxed font-semibold italic"
+                  style={{
+                    color: "rgba(232,240,238,0.7)",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  What does AI require to function reliably in the real world?
+                </p>
+                <p
+                  className="text-base lg:text-lg leading-relaxed"
+                  style={{
+                    color: "rgba(232,240,238,0.4)",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  We are early by intent, deliberate in execution, and building
+                  infrastructure designed to endure.
                 </p>
                 <div className="flex items-center gap-3 mt-2">
                   <a
@@ -789,7 +832,7 @@ export default function Home() {
           </div>
 
           <div
-            className="grid md:grid-cols-3 gap-6"
+            className="grid sm:grid-cols-2 gap-6"
             data-testid="pillars-grid"
           >
             {pillars.map((pillar, i) => (
@@ -841,6 +884,268 @@ export default function Home() {
                 </GlassCard>
               </StaggeredCard>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE BUILD */}
+      <section
+        id="what-we-build"
+        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
+        data-testid="section-what-we-build"
+        style={{
+          background: "linear-gradient(180deg, #05070D 0%, #0B0F1C 50%, #05070D 100%)",
+        }}
+      >
+        <ParallaxGlow color="#00D9FF" size={600} x="80%" y="20%" opacity={0.05} speed={0.25} />
+        <ParallaxGlow color="#7B61FF" size={500} x="10%" y="70%" opacity={0.06} speed={0.3} />
+
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12 sm:mb-20">
+            <FadeInUp>
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="h-px w-10" style={{ background: "#00D9FF" }} />
+                <span
+                  className="text-xs font-semibold tracking-[0.22em] uppercase"
+                  style={{ color: "#00D9FF" }}
+                >
+                  What We Build
+                </span>
+                <div className="h-px w-10" style={{ background: "#00D9FF" }} />
+              </div>
+            </FadeInUp>
+
+            <FadeInUp delay={0.1}>
+              <h2
+                className="font-bold tracking-tight mb-6"
+                style={{
+                  fontSize: "clamp(32px, 4vw, 52px)",
+                  letterSpacing: "-0.03em",
+                  color: "#E8F0EE",
+                }}
+                data-testid="text-build-headline"
+              >
+                Three Layers.{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(90deg, #00D9FF, #00F5D4)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  One Infrastructure.
+                </span>
+              </h2>
+            </FadeInUp>
+
+            <FadeInUp delay={0.2}>
+              <p
+                className="text-base sm:text-lg max-w-2xl mx-auto"
+                style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
+              >
+                Arthaura builds the structural foundation required for AI to
+                operate at enterprise and institutional scale.
+              </p>
+            </FadeInUp>
+          </div>
+
+          <div className="flex flex-col gap-8 sm:gap-10 max-w-[960px] mx-auto">
+            {[
+              {
+                icon: Building2,
+                layer: "Layer I",
+                title: "Enterprise AI Governance Infrastructure",
+                accent: "#00F5D4",
+                body: "AI inside enterprise environments demands control, traceability, and regulatory alignment. Arthaura builds the governance layer that sits above the model — orchestrating multi-agent workflows, enforcing behavioral constraints, maintaining complete audit trails, and enabling defensible AI deployment across regulated sectors.",
+                status: "Validated in BFSI financial systems.",
+                statusSub: "Healthcare and additional sectors under expansion.",
+              },
+              {
+                icon: Server,
+                layer: "Layer II",
+                title: "IgriX OS",
+                accent: "#00D9FF",
+                body: "IgriX is Arthaura's AI Operating System. A controlled execution environment for building, testing, and deploying institutional-grade AI systems. It integrates orchestration, deployment infrastructure, governance tooling, and audit architecture into a unified platform layer.",
+                status: "Every Arthaura system runs on IgriX.",
+                statusSub: "Status: Active development.",
+              },
+              {
+                icon: Microscope,
+                layer: "Layer III",
+                title: "Foundational Research",
+                accent: "#7B61FF",
+                body: "Arthaura is a research-led company. Our work spans AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. We hold three proprietary research directions that shape how intelligent systems are evaluated, optimized, and deployed.",
+                status: "This research informs every system we build.",
+                statusSub: "It is original. Strategic. Foundational.",
+              },
+            ].map((layer, i) => (
+              <StaggeredCard key={i} index={i}>
+                <div
+                  className="relative rounded-2xl p-6 sm:p-8 lg:p-10 overflow-hidden group hover-elevate glass-card-hover"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(14,19,36,0.95), rgba(11,15,28,0.95))",
+                    border: "1px solid rgba(232,240,238,0.06)",
+                    ["--card-accent" as string]: layer.accent,
+                  }}
+                  data-testid={`build-layer-${i}`}
+                >
+                  <div
+                    className="absolute top-0 left-0 right-0 h-px"
+                    style={{
+                      background: `linear-gradient(90deg, transparent, ${layer.accent}50, transparent)`,
+                    }}
+                  />
+                  <div className="flex flex-col sm:flex-row gap-5 sm:gap-8">
+                    <div className="flex-shrink-0">
+                      <HoverIconWrap accentColor={layer.accent}>
+                        <div
+                          className="w-12 h-12 rounded-xl flex items-center justify-center"
+                          style={{
+                            background: `${layer.accent}10`,
+                            border: `1px solid ${layer.accent}25`,
+                          }}
+                        >
+                          <layer.icon size={22} style={{ color: layer.accent }} />
+                        </div>
+                      </HoverIconWrap>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-3">
+                        <span
+                          className="text-[10px] font-bold tracking-[0.25em] uppercase"
+                          style={{ color: layer.accent, opacity: 0.8 }}
+                          data-testid={`text-layer-label-${i}`}
+                        >
+                          {layer.layer}
+                        </span>
+                      </div>
+                      <h3
+                        className="font-bold text-lg sm:text-xl mb-4 tracking-tight"
+                        style={{ color: "#E8F0EE", letterSpacing: "-0.02em" }}
+                        data-testid={`text-layer-title-${i}`}
+                      >
+                        {layer.title}
+                      </h3>
+                      <p
+                        className="text-sm sm:text-base leading-relaxed mb-5"
+                        style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
+                      >
+                        {layer.body}
+                      </p>
+                      <div className="flex flex-col gap-1">
+                        <span
+                          className="text-sm font-semibold"
+                          style={{ color: layer.accent }}
+                          data-testid={`text-layer-status-${i}`}
+                        >
+                          {layer.status}
+                        </span>
+                        <span
+                          className="text-xs"
+                          style={{ color: "rgba(232,240,238,0.35)" }}
+                        >
+                          {layer.statusSub}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </StaggeredCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RESEARCH */}
+      <section
+        id="research"
+        className="relative py-14 sm:py-20 lg:py-28 overflow-hidden"
+        data-testid="section-research"
+      >
+        <ParallaxGlow color="#9D4EDD" size={600} x="70%" y="30%" opacity={0.06} speed={0.2} />
+        <ParallaxGlow color="#00F5D4" size={400} x="15%" y="60%" opacity={0.04} speed={0.35} />
+
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
+          <FadeInUp>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="h-px w-10" style={{ background: "#9D4EDD" }} />
+              <span
+                className="text-xs font-semibold tracking-[0.22em] uppercase"
+                style={{ color: "#9D4EDD" }}
+              >
+                Research
+              </span>
+            </div>
+          </FadeInUp>
+
+          <div className="lg:grid lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24">
+            <FadeInUp delay={0.1}>
+              <h2
+                className="font-bold leading-tight tracking-tight mb-6"
+                style={{
+                  fontSize: "clamp(32px, 4vw, 52px)",
+                  letterSpacing: "-0.03em",
+                  color: "#E8F0EE",
+                }}
+                data-testid="text-research-headline"
+              >
+                The questions{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(90deg, #9D4EDD, #7B61FF)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  nobody is asking yet.
+                </span>
+              </h2>
+            </FadeInUp>
+
+            <FadeInUp delay={0.2}>
+              <div className="flex flex-col gap-6 pt-2">
+                <p
+                  className="text-base lg:text-lg leading-relaxed"
+                  style={{
+                    color: "rgba(232,240,238,0.55)",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  Arthaura approaches AI as a scientific discipline — grounded
+                  in rigor, experimentation, and first-principles thinking. Our
+                  research operates at the frontier of AI model optimisation and
+                  performance benchmarking, focusing on the factors that determine
+                  how intelligent systems perform, scale, and remain trustworthy
+                  in real-world environments.
+                </p>
+                <p
+                  className="text-base lg:text-lg leading-relaxed"
+                  style={{
+                    color: "rgba(232,240,238,0.45)",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  We hold three proprietary research directions in AI model
+                  optimisation and benchmarking. These initiatives guide every
+                  product decision we make and represent a foundation of original
+                  thinking developed through sustained, focused research.
+                </p>
+                <p
+                  className="text-base lg:text-lg leading-relaxed"
+                  style={{
+                    color: "rgba(232,240,238,0.4)",
+                    lineHeight: "1.75",
+                  }}
+                >
+                  Our work spans the full stack — from enterprise application
+                  behaviour to the hardware-level dynamics that govern how AI
+                  systems execute and scale. That range is intentional. Advancing
+                  AI requires depth at every layer.
+                </p>
+              </div>
+            </FadeInUp>
           </div>
         </div>
       </section>

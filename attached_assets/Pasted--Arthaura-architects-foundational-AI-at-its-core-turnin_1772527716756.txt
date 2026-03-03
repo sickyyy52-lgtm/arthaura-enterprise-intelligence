@@ -1,0 +1,64 @@
+"Arthaura architects foundational AI at its core, turning deep research into powerful intelligence systems that create real-world impact and sustained strategic growth."
+Replace with:
+"Arthaura is an AI and infrastructure company focused on solving the fundamental gaps in artificial intelligence from workflow integration to hardware-level architecture. We build the systems that make AI trustworthy, governable, and deployable at enterprise scale."
+"Arthaura is a foundational AI company building the infrastructure layer financial institutions rely on to operate intelligent systems in live production environments.
+
+Every system we deliver performs under real market conditions, supported by authentic benchmarks, production-validated latency metrics, and cryptographically verifiable compliance frameworks that ensure transparency, trust, and operational integrity."
+replace with :
+"Artificial intelligence is moving faster than the systems built to govern and deploy it responsibly. Enterprises want AI in their workflows but the infrastructure to implement it safely, traceably, and at scale remains fragmented.
+
+Arthaura exists to close that gap.
+
+We build across the full stack from enterprise integration and governance layers to AI operating systems and foundational model and hardware research. Every product, every vertical, every research initiative is driven by a single principle:
+
+What does AI require to function reliably in the real world?
+
+We are early by intent, deliberate in execution, and building infrastructure designed to endure.
+"
+Now three pillars replace with this four :
+"Full-Stack Thinking
+We don't solve one layer of the AI problem. We think from the application layer down to the hardware substrate — because the gaps in AI exist at every level and a partial solution is no solution at all.
+
+Governance by Architecture
+Compliance, auditability, and control are not features we add to our systems. They are the structure our systems are built on. Every product Arthaura ships is designed for the most demanding regulatory environments on earth.
+
+Research-Led
+Our products are expressions of original research — not adoptions of existing frameworks. We hold proprietary research across AI model optimisation and benchmarking that informs every system we deploy.
+
+Validation Before Claims
+We operate in selected verticals with ongoing real-world validation before we scale. One claim backed by live deployment is worth more than ten backed by slides.
+"
+Add this section Above Founders section :
+
+WHAT WE BUILD
+Three Layers. One Infrastructure.
+Arthaura builds the structural foundation required for AI to operate at enterprise and institutional scale.
+
+Layer I — Enterprise AI Governance Infrastructure
+AI inside enterprise environments demands control, traceability, and regulatory alignment.
+
+Arthaura builds the governance layer that sits above the model — orchestrating multi-agent workflows, enforcing behavioral constraints, maintaining complete audit trails, and enabling defensible AI deployment across regulated sectors.
+
+Validated in BFSI financial systems.
+Healthcare and additional sectors under expansion.
+
+Layer II — IgriX OS
+IgriX is Arthaura’s AI Operating System.
+
+A controlled execution environment for building, testing, and deploying institutional-grade AI systems. It integrates orchestration, deployment infrastructure, governance tooling, and audit architecture into a unified platform layer.
+
+Every Arthaura system runs on IgriX.
+The platform will extend to external builders aligned with our standards.
+
+Status: Active development.
+
+Layer III — Foundational Research
+Arthaura is a research-led company.
+
+Our work spans AI model optimisation, performance benchmarking, and hardware-aligned scaling architecture. We hold three proprietary research directions that shape how intelligent systems are evaluated, optimized, and deployed.
+
+This research informs every system we build.
+It is original. Strategic. Foundational.
+
+for this section use UI principles for that and also add premium animation scroll up or scroll down animation must be smooth and ui must premium effects and all
+After complation what we build section add this section :/
