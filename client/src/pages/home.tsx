@@ -980,130 +980,176 @@ export default function Home() {
                   status: "Original. Strategic.",
                 },
               ];
-              const active = layers[activeLayer];
               return (
-                <div className="max-w-[800px] mx-auto">
-                  <div className="flex gap-2 sm:gap-3 mb-0" data-testid="layer-tabs">
-                    {layers.map((layer, i) => {
-                      const isActive = activeLayer === i;
-                      return (
-                        <button
-                          key={i}
-                          onClick={() => setActiveLayer(i)}
-                          className="relative flex-1 py-3 sm:py-4 rounded-t-xl text-center cursor-pointer"
-                          style={{
-                            background: isActive
-                              ? "rgba(14,19,36,0.9)"
-                              : "rgba(14,19,36,0.35)",
-                            border: isActive
-                              ? `1px solid ${layer.accent}30`
-                              : "1px solid rgba(232,240,238,0.04)",
-                            borderBottom: isActive ? "none" : "1px solid rgba(232,240,238,0.04)",
-                            transition: "all 0.35s ease",
-                          }}
-                          data-testid={`layer-tab-${i}`}
-                        >
-                          <div
-                            className="absolute top-0 left-0 right-0 h-[2px] rounded-t-xl"
-                            style={{
-                              background: isActive
-                                ? `linear-gradient(90deg, transparent, ${layer.accent}, transparent)`
-                                : "transparent",
-                              opacity: isActive ? 0.8 : 0,
-                              transition: "opacity 0.35s ease",
+                <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-14 max-w-[1100px] mx-auto">
+                  <div
+                    className="relative w-full max-w-[480px] mx-auto lg:mx-0 flex-shrink-0"
+                    style={{ perspective: "1200px" }}
+                    data-testid="layer-stack"
+                  >
+                    <div className="relative" style={{ height: "320px" }}>
+                      {layers.map((layer, i) => {
+                        const isActive = activeLayer === i;
+                        const baseY = i * 90;
+                        const activeY = activeLayer === i
+                          ? baseY - 16
+                          : i < activeLayer
+                            ? baseY - 8
+                            : baseY + 8;
+                        const scale = isActive ? 1 : 0.94 - (Math.abs(i - activeLayer) * 0.02);
+                        const zIndex = isActive ? 30 : 20 - Math.abs(i - activeLayer);
+                        return (
+                          <motion.div
+                            key={i}
+                            onClick={() => setActiveLayer(i)}
+                            animate={{
+                              y: activeY,
+                              scale,
+                              rotateX: isActive ? 0 : 6,
+                              opacity: isActive ? 1 : 0.55,
                             }}
-                          />
-                          <div className="flex items-center justify-center gap-2">
-                            <layer.icon
-                              size={14}
+                            transition={{
+                              duration: 0.5,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="absolute left-0 right-0 cursor-pointer"
+                            style={{
+                              zIndex,
+                              transformOrigin: "center bottom",
+                              transformStyle: "preserve-3d",
+                            }}
+                            data-testid={`build-layer-${i}`}
+                          >
+                            <div
+                              className="relative rounded-xl overflow-hidden px-5 py-4 sm:px-6 sm:py-5"
                               style={{
-                                color: isActive ? layer.accent : "rgba(232,240,238,0.3)",
-                                transition: "color 0.3s ease",
-                              }}
-                            />
-                            <span
-                              className="text-xs sm:text-sm font-semibold tracking-wide"
-                              style={{
-                                color: isActive ? layer.accent : "rgba(232,240,238,0.35)",
-                                transition: "color 0.3s ease",
+                                background: isActive
+                                  ? `linear-gradient(135deg, rgba(14,19,36,0.95), rgba(11,15,28,0.95))`
+                                  : "rgba(14,19,36,0.7)",
+                                border: `1px solid ${isActive ? layer.accent + "40" : "rgba(232,240,238,0.06)"}`,
+                                boxShadow: isActive
+                                  ? `0 8px 32px ${layer.accent}15, 0 0 0 1px ${layer.accent}20`
+                                  : "0 4px 16px rgba(0,0,0,0.3)",
+                                transition: "border 0.4s ease, box-shadow 0.4s ease, background 0.4s ease",
                               }}
                             >
-                              {layer.layer}
-                            </span>
-                          </div>
-                        </button>
-                      );
-                    })}
+                              <div
+                                className="absolute top-0 left-0 right-0 h-[2px]"
+                                style={{
+                                  background: `linear-gradient(90deg, transparent, ${layer.accent}, transparent)`,
+                                  opacity: isActive ? 0.8 : 0.2,
+                                  transition: "opacity 0.4s ease",
+                                }}
+                              />
+                              <div
+                                className="absolute inset-0 rounded-xl"
+                                style={{
+                                  background: `radial-gradient(ellipse at 50% 0%, ${layer.accent}${isActive ? "0C" : "04"}, transparent 70%)`,
+                                  transition: "background 0.4s ease",
+                                }}
+                              />
+                              <div className="relative z-10 flex items-center gap-3">
+                                <div
+                                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                                  style={{
+                                    background: `${layer.accent}15`,
+                                    border: `1px solid ${layer.accent}30`,
+                                  }}
+                                >
+                                  <layer.icon size={16} style={{ color: layer.accent }} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <span
+                                    className="text-[9px] font-bold tracking-[0.2em] uppercase block mb-0.5"
+                                    style={{ color: layer.accent, opacity: 0.6 }}
+                                    data-testid={`text-layer-label-${i}`}
+                                  >
+                                    {layer.layer}
+                                  </span>
+                                  <span
+                                    className="text-sm sm:text-[15px] font-semibold block truncate"
+                                    style={{ color: isActive ? "#E8F0EE" : "rgba(232,240,238,0.5)" }}
+                                    data-testid={`text-layer-title-${i}`}
+                                  >
+                                    {layer.title}
+                                  </span>
+                                </div>
+                                <span
+                                  className="text-[10px] font-semibold flex-shrink-0 hidden sm:block"
+                                  style={{ color: layer.accent, opacity: isActive ? 0.8 : 0.4 }}
+                                  data-testid={`text-layer-status-${i}`}
+                                >
+                                  {layer.status}
+                                </span>
+                              </div>
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  <div
-                    className="relative rounded-b-xl rounded-tr-none overflow-hidden"
-                    style={{
-                      background: "rgba(14,19,36,0.9)",
-                      border: `1px solid ${active.accent}30`,
-                      borderTop: "none",
-                    }}
-                  >
-                    <div
-                      className="absolute bottom-0 left-0 right-0 h-px"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${active.accent}40, transparent)`,
-                      }}
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: `radial-gradient(ellipse at 50% 0%, ${active.accent}08, transparent 60%)`,
-                      }}
-                    />
+                  <div className="flex-1 min-w-0 w-full lg:w-auto">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={activeLayer}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative z-10 p-6 sm:p-8 lg:p-10"
-                        data-testid={`build-layer-${activeLayer}`}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <div className="flex items-center gap-3 mb-4">
                           <div
-                            className="w-10 h-10 rounded-lg flex items-center justify-center"
+                            className="w-10 h-10 rounded-xl flex items-center justify-center"
                             style={{
-                              background: `${active.accent}12`,
-                              border: `1px solid ${active.accent}25`,
+                              background: `${layers[activeLayer].accent}12`,
+                              border: `1px solid ${layers[activeLayer].accent}25`,
                             }}
                           >
-                            <active.icon size={18} style={{ color: active.accent }} />
+                            {(() => {
+                              const Icon = layers[activeLayer].icon;
+                              return <Icon size={18} style={{ color: layers[activeLayer].accent }} />;
+                            })()}
                           </div>
-                          <span
-                            className="text-[10px] font-bold tracking-[0.25em] uppercase"
-                            style={{ color: active.accent, opacity: 0.7 }}
-                            data-testid={`text-layer-label-${activeLayer}`}
-                          >
-                            {active.layer}
-                          </span>
+                          <div>
+                            <span
+                              className="text-[10px] font-bold tracking-[0.25em] uppercase block"
+                              style={{ color: layers[activeLayer].accent, opacity: 0.6 }}
+                            >
+                              {layers[activeLayer].layer}
+                            </span>
+                            <h3
+                              className="font-bold text-lg sm:text-xl tracking-tight"
+                              style={{ color: "#E8F0EE", letterSpacing: "-0.02em" }}
+                            >
+                              {layers[activeLayer].title}
+                            </h3>
+                          </div>
                         </div>
-                        <h3
-                          className="font-bold text-lg sm:text-xl mb-4 tracking-tight"
-                          style={{ color: "#E8F0EE", letterSpacing: "-0.02em" }}
-                          data-testid={`text-layer-title-${activeLayer}`}
-                        >
-                          {active.title}
-                        </h3>
                         <p
                           className="text-sm sm:text-base leading-relaxed mb-5"
-                          style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.75" }}
+                          style={{ color: "rgba(232,240,238,0.5)", lineHeight: "1.8" }}
                         >
-                          {active.body}
+                          {layers[activeLayer].body}
                         </p>
-                        <span
-                          className="text-sm font-semibold"
-                          style={{ color: active.accent }}
-                          data-testid={`text-layer-status-${activeLayer}`}
+                        <div
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full"
+                          style={{
+                            background: `${layers[activeLayer].accent}10`,
+                            border: `1px solid ${layers[activeLayer].accent}25`,
+                          }}
                         >
-                          {active.status}
-                        </span>
+                          <div
+                            className="w-1.5 h-1.5 rounded-full"
+                            style={{ background: layers[activeLayer].accent }}
+                          />
+                          <span
+                            className="text-xs font-semibold"
+                            style={{ color: layers[activeLayer].accent }}
+                          >
+                            {layers[activeLayer].status}
+                          </span>
+                        </div>
                       </motion.div>
                     </AnimatePresence>
                   </div>
