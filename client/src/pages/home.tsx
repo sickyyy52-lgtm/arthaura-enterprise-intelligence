@@ -21,7 +21,7 @@ import {
   Mail,
 } from "lucide-react";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
-import arthauraLogo from "@assets/IMG_20260303_104728.jpg_1772515075143.jpeg";
+import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
 import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
 import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
 import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";

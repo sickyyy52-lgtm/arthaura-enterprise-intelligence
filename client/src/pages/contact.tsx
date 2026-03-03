@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
-import arthauraLogo from "@assets/IMG_20260303_104728.jpg_1772515075143.jpeg";
+import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
 
 const TIMING = {
   micro: 0.12,
