@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
-import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
+import arthauraLogo from "@assets/Arthaura_F2-removebg-preview_(2)_1772649296027.png";
 
 const TIMING = {
   micro: 0.12,
@@ -354,7 +354,7 @@ export default function ContactPage() {
             <img
               src={arthauraLogo}
               alt="Arthaura"
-              className="h-10 w-auto object-contain"
+              className="h-8 sm:h-9 lg:h-10 w-auto object-contain"
               style={{ filter: "brightness(1.1)" }}
               data-testid="img-logo-nav"
             />
@@ -552,7 +552,7 @@ export default function ContactPage() {
                 <img
                   src={arthauraLogo}
                   alt="Arthaura"
-                  className="h-10 w-auto object-contain opacity-60"
+                  className="h-8 sm:h-9 lg:h-10 w-auto object-contain opacity-60"
                   data-testid="img-logo-footer"
                 />
               </div>

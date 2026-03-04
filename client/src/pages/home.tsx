@@ -29,7 +29,7 @@ import {
   Microscope,
 } from "lucide-react";
 import { SiLinkedin, SiWhatsapp } from "react-icons/si";
-import arthauraLogo from "@assets/IMG_20260303_104728.jpg-removebg-preview_1772515362760.png";
+import arthauraLogo from "@assets/Arthaura_F2-removebg-preview_(2)_1772649296027.png";
 import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
 import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
 import sujalPhoto from "@assets/Sujal_Kapale_1772347995182.jpeg";
@@ -422,7 +422,7 @@ export default function Home() {
             <img
               src={arthauraLogo}
               alt="Arthaura"
-              className="h-10 w-auto object-contain"
+              className="h-8 sm:h-9 lg:h-10 w-auto object-contain"
               style={{ filter: "brightness(1.1)" }}
               data-testid="img-logo-nav"
             />
@@ -1499,7 +1499,7 @@ export default function Home() {
                 <img
                   src={arthauraLogo}
                   alt="Arthaura"
-                  className="h-10 w-auto object-contain opacity-60"
+                  className="h-8 sm:h-9 lg:h-10 w-auto object-contain opacity-60"
                   data-testid="img-logo-footer"
                 />
               </div>
