@@ -476,7 +476,7 @@ export default function IgrixPage() {
         className={`fixed top-0 left-0 right-0 z-50 nav-header-transition ${scrolled ? "nav-header-scrolled" : "nav-header-top"}`}
         data-testid="nav-header"
       >
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-16">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-20 lg:h-24">
           <Link
             href="/"
             className="flex items-center gap-3"
