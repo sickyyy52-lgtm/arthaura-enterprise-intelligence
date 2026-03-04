@@ -413,10 +413,10 @@ export default function Home() {
         className={`fixed top-0 left-0 right-0 z-50 nav-header-transition ${scrolled ? "nav-header-scrolled" : "nav-header-top"}`}
         data-testid="nav-header"
       >
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-16 sm:h-18 lg:h-20">
+        <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-16 sm:h-18 lg:h-20">
           <a
             href="#"
-            className="flex items-center gap-3 group flex-shrink-0"
+            className="flex items-center gap-3 group flex-shrink-0 relative z-10"
             data-testid="link-logo"
           >
             <img
@@ -429,7 +429,7 @@ export default function Home() {
           </a>
 
           <nav
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             data-testid="nav-links"
           >
             {navLinks.map((link) => (
@@ -441,7 +441,7 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3 relative z-10">
             <a
               href="/contact"
               className="text-sm font-medium px-5 py-2 rounded-md nav-cta-button"
