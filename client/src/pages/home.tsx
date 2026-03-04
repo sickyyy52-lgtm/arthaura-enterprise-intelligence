@@ -422,7 +422,7 @@ export default function Home() {
             <img
               src={arthauraLogo}
               alt="Arthaura"
-              className="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+              className="h-10 sm:h-11 lg:h-12 w-auto object-contain"
               style={{ filter: "brightness(1.1)" }}
               data-testid="img-logo-nav"
             />
@@ -1499,7 +1499,7 @@ export default function Home() {
                 <img
                   src={arthauraLogo}
                   alt="Arthaura"
-                  className="h-8 sm:h-9 lg:h-10 w-auto object-contain opacity-60"
+                  className="h-10 sm:h-11 lg:h-12 w-auto object-contain opacity-60"
                   data-testid="img-logo-footer"
                 />
               </div>
