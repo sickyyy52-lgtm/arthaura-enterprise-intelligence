@@ -345,16 +345,16 @@ export default function ContactPage() {
         className={`fixed top-0 left-0 right-0 z-50 nav-header-transition ${scrolled ? "nav-header-scrolled" : "nav-header-top"}`}
         data-testid="nav-header"
       >
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-20 lg:h-24">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-16 sm:h-18 lg:h-20">
           <Link
             href="/"
-            className="flex items-center gap-3"
+            className="flex items-center gap-3 flex-shrink-0"
             data-testid="link-logo"
           >
             <img
               src={arthauraLogo}
               alt="Arthaura"
-              className="h-12 sm:h-14 lg:h-16 w-auto object-contain"
+              className="h-10 sm:h-11 lg:h-12 w-auto object-contain"
               style={{ filter: "brightness(1.1)" }}
               data-testid="img-logo-nav"
             />
