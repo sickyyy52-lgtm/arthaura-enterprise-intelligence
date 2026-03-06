@@ -28,7 +28,7 @@ import {
   Server,
   Microscope,
 } from "lucide-react";
-import { SiLinkedin, SiWhatsapp } from "react-icons/si";
+import { SiLinkedin, SiWhatsapp, SiInstagram } from "react-icons/si";
 import arthauraLogo from "@assets/Arthaura_F2-removebg-preview_(2)_1772649296027.png";
 import adityaPhoto from "@assets/Aditya_Shelar_1772347995183.jpeg";
 import vimarshPhoto from "@assets/Vimarsh_Mane_1772347995180.jpeg";
@@ -1526,6 +1526,22 @@ export default function Home() {
                   data-testid="footer-linkedin-logo"
                 >
                   <SiLinkedin size={14} />
+                </a>
+                <a
+                  href="https://www.instagram.com/arthaura_official?igsh=MWk0NXppZGR3dzc5cA=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-md"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    color: "rgba(232,240,238,0.4)",
+                    border: "1px solid rgba(232,240,238,0.08)",
+                    background: "rgba(232,240,238,0.03)",
+                  }}
+                  data-testid="footer-instagram-logo"
+                >
+                  <SiInstagram size={14} />
                 </a>
                 <a
                   href="https://wa.me/918446401304"

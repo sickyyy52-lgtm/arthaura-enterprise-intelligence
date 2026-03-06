@@ -6,7 +6,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { SiLinkedin, SiWhatsapp } from "react-icons/si";
+import { SiLinkedin, SiWhatsapp, SiInstagram } from "react-icons/si";
 import {
   Mail,
   Zap,
@@ -947,6 +947,22 @@ export default function IgrixPage() {
                   data-testid="footer-linkedin-logo"
                 >
                   <SiLinkedin size={14} />
+                </a>
+                <a
+                  href="https://www.instagram.com/arthaura_official?igsh=MWk0NXppZGR3dzc5cA=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-md"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    color: "rgba(232,240,238,0.4)",
+                    border: "1px solid rgba(232,240,238,0.08)",
+                    background: "rgba(232,240,238,0.03)",
+                  }}
+                  data-testid="footer-instagram-logo"
+                >
+                  <SiInstagram size={14} />
                 </a>
                 <a
                   href="https://wa.me/918446401304"
