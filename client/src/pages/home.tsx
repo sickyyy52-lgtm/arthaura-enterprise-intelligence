@@ -694,9 +694,9 @@ export default function Home() {
               className="flex flex-wrap justify-center gap-4"
             >
               <a
-                href="/igrix"
+                href="#about"
                 className="hero-cta-primary inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-sm"
-                data-testid="button-hero-igrix"
+                data-testid="button-hero-explore"
               >
                 Explore Arthaura
                 <ChevronRight size={16} />
